@@ -1,0 +1,18 @@
+[Unit]
+Description=T5500 Pro Inkling 2 Mini SQ-10 on V100 GPU 0
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/strata/terminal/0.1.66
+Environment=PATH=%h/.local/share/strata/terminal/0.1.66/python/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=%h/.local/bin/strata-kv-offload.py %h/.local/state/strata/launch/turbo2-gpu0.json
+ExecStart=/usr/bin/flock --nonblock --no-fork %t/t5500-gpu0.lock %h/.local/share/strata/terminal/0.1.66/python/bin/python3.12 -m strata_control.runtime --host launch-turbo2-gpu0 --shutdown-timeout 30 --startup-wait 600
+Restart=no
+TimeoutStartSec=600
+TimeoutStopSec=45
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target

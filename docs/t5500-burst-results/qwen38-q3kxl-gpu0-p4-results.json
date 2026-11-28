@@ -1,0 +1,90 @@
+[
+  {
+    "concurrency": 1,
+    "aggregate_tps": 3.53,
+    "wall_s": 36.241,
+    "total_tokens": 128,
+    "avg_ttft_s": 2.218,
+    "p95_ttft_s": 2.218,
+    "avg_latency_s": 36.239,
+    "p95_latency_s": 36.239,
+    "avg_req_tps": 3.53,
+    "errors": []
+  },
+  {
+    "concurrency": 2,
+    "aggregate_tps": 3.86,
+    "wall_s": 66.323,
+    "total_tokens": 256,
+    "avg_ttft_s": 3.552,
+    "p95_ttft_s": 4.751,
+    "avg_latency_s": 66.035,
+    "p95_latency_s": 66.322,
+    "avg_req_tps": 1.94,
+    "errors": []
+  },
+  {
+    "concurrency": 3,
+    "aggregate_tps": 4.04,
+    "wall_s": 94.949,
+    "total_tokens": 384,
+    "avg_ttft_s": 3.47,
+    "p95_ttft_s": 3.471,
+    "avg_latency_s": 94.946,
+    "p95_latency_s": 94.947,
+    "avg_req_tps": 1.35,
+    "errors": []
+  },
+  {
+    "concurrency": 4,
+    "aggregate_tps": 4.11,
+    "wall_s": 124.654,
+    "total_tokens": 512,
+    "avg_ttft_s": 4.465,
+    "p95_ttft_s": 4.467,
+    "avg_latency_s": 124.651,
+    "p95_latency_s": 124.652,
+    "avg_req_tps": 1.03,
+    "errors": []
+  },
+  {
+    "concurrency": 5,
+    "aggregate_tps": 4.02,
+    "wall_s": 159.269,
+    "total_tokens": 640,
+    "avg_ttft_s": 28.714,
+    "p95_ttft_s": 125.883,
+    "avg_latency_s": 131.657,
+    "p95_latency_s": 159.267,
+    "avg_req_tps": 0.98,
+    "errors": []
+  },
+  {
+    "concurrency": 6,
+    "aggregate_tps": 4.06,
+    "wall_s": 189.039,
+    "total_tokens": 768,
+    "avg_ttft_s": 44.629,
+    "p95_ttft_s": 126.836,
+    "avg_latency_s": 146.704,
+    "p95_latency_s": 189.034,
+    "avg_req_tps": 0.91,
+    "errors": []
+  },
+  {
+    "concurrency": 7,
+    "aggregate_tps": 0.0,
+    "wall_s": 29.335,
+    "total_tokens": 0,
+    "avg_ttft_s": 4.135,
+    "p95_ttft_s": 4.136,
+    "avg_latency_s": 29.333,
+    "p95_latency_s": 29.334,
+    "avg_req_tps": 0.0,
+    "errors": [
+      "RemoteDisconnected: Remote end closed connection without response",
+      "RemoteDisconnected: Remote end closed connection without response",
+      "RemoteDisconnected: Remote end closed connection without response"
+    ]
+  }
+]

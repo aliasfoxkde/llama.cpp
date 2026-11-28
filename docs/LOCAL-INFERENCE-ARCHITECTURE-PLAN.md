@@ -1,8 +1,8 @@
 # Local Inference Architecture Plan
 
-**Status:** planning only. No service, routing, model, storage, or hardware changes are authorized by this document.
+**Status:** T5500 route profiles are prepared as manual-start user services. Fedora Turbo is unchanged. The miniPC API has not yet registered the T5500 providers, and unattended power control remains disabled.
 
-**Updated:** 2026-11-20
+**Updated:** 2026-11-28 (T5500 profile catalog and service preparation; Fedora live service verified read-only)
 
 This plan describes a local inference service that can switch models deterministically, keep a small fallback path available, and expose qualified providers to agents through direct and routed APIs. It keeps model lifecycle control outside the language model.
 
@@ -12,7 +12,7 @@ This plan describes a local inference service that can switch models determinist
 - Add explicit, named model profiles for Turbo, Ultra, Pro, Lite, and future models.
 - Select and load profiles using ordinary service logic, never by asking a model which process to start.
 - Respect the fact that Fedora has one 16 GiB GPU and cannot keep all large profiles resident at once.
-- Keep the T5500 powered off until its startup fan fault is repaired and verified; later, support queued on-demand use with measured power savings.
+- Keep unattended T5500 power control disabled until its startup fan condition is physically diagnosed and verified; later, support queued on-demand use with measured power savings.
 - Keep the benchmark and route definitions portable enough to qualify the T5500 and future Qwen models.
 
 ## Current evidence and constraints
@@ -29,7 +29,7 @@ The GPU had 311 MiB free at the time. Recent proxy requests spent about 62-72 se
 
 The NVMe volume holding `/home` had 76 GB free at 96% use. `/nas` had 8.9 TB free but is a rotational disk. The Gyro-S GGUF is a 58.5 GB download, with additional pack, draft, and optional vision files. Keep active model files on NVMe; inventory and free space before downloading. Existing measurements note 3-15 second model loads from NVMe versus 47-171 seconds from `/nas` in tested cases. See [RTX5060TI-RESULTS.md](RTX5060TI-RESULTS.md).
 
-The T5500 is currently off and has a fan fault during startup. It is not a burst provider until the fault is repaired and a human verifies normal fan and thermal behavior. Its current out-of-band power controls and network state have not been audited in this planning pass.
+The 2026-11-20 audit snapshot found the T5500 powered off with a reported startup fan fault. As of 2026-11-27 it is online for supervised benchmarks; the processor-fan sensor reads 0 RPM, so unattended service remains blocked. WoL is now confirmed as supported and enabled on its Broadcom NIC, but a cold-start from the miniPC has not been tested. See the [current T5500 audit](T5500-BURST-COMPUTE-AUDIT-2026-11-27.md) and [burst-compute roadmap](T5500-BURST-COMPUTE-ROADMAP.md).
 
 ## Proposed service roles
 
@@ -39,7 +39,7 @@ The T5500 is currently off and has a fan fault during startup. It is not a burst
 | Model supervisor | Allowlisted profile selection, request admission, drain, start/stop, readiness checks, rollback, and status | Always on; non-AI process controlled by systemd |
 | Turbo | Fast Qwen3.6-35B-A3B MoE profile | Fedora GPU, exclusive with other large models |
 | Ultra | Qwen3.8-27B profile | Fedora GPU, exclusive with other large models |
-| Pro | Candidate Qwen3.8-Flash-Next Gyro-S on Strata | Fedora GPU, exclusive; enabled only after qualification |
+| Pro | Inkling 2 Mini SQ-10 on Strata | T5500 V100 pair or Fedora RTX 5060 Ti in a maintenance window; Fedora Basalt/Strata qualification still pending |
 | Lite | Small local assistant fallback | Prefer CPU or separate hardware if it must remain available while a large model occupies the GPU |
 | Embedding | Text embedding API | Separate service; retain only if its measured resource cost remains acceptable |
 | OpenCodifier | Fast decision substrate for supported rules and retrieval tasks | Separate service with explicit API/provider entry |
@@ -60,7 +60,7 @@ Each profile should define:
 - Supported modalities and tool-call qualification status.
 - Throughput measurements by prompt length, concurrency, and benchmark revision.
 
-Pro remains a candidate profile, not a promise of higher quality or speed. Gyro-S is a Qwen3.8-Flash-Next quant with custom rotor weight types. Its model card lists Strata and AgentionAI's llama.cpp build as supported runtimes and says stock upstream llama.cpp cannot load the files. Its reported 221 tok/s is for an RTX 5090 with full VRAM residency and does not predict Fedora performance. See the [Gyro model card](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) and [Strata Gyro guide](https://github.com/Niko1221/Strata/blob/main/docs/GYRO.md).
+Pro now means Inkling 2 Mini SQ-10. On the T5500, Strata no-draft with CPU vision reached 195.39 aggregate tok/s at C8 across two full replicas. This is a next-token/speed result, not task-quality qualification. Qwen3.8-Flash-Next remains a separate experimental candidate: the T5500 build rejected the tested GGUF, and Basalt requires Blackwell. Keep it out of the four stable route names until a separate Fedora qualification passes. See the [T5500 profile setup](T5500-PROFILE-SETUP-2026-11-28.md) and [audit](T5500-BURST-COMPUTE-AUDIT-2026-11-27.md).
 
 ## Deterministic request and model lifecycle
 
@@ -100,7 +100,7 @@ The current Fedora proxy's backend-management setting is disabled and the live d
 3. Test Ultra optimizations and Strata/Gyro-S in a maintenance window with one GPU model loaded at a time.
 4. Add the supervisor only after the profile files, startup behavior, and rollback path are understood.
 5. Test direct API and proxy first; add Amortyx after direct results pass.
-6. Add T5500 only after the fan fault is repaired, startup is reliable, and its off-state control path is verified.
+6. The T5500 now has manual-start Ultra, Turbo, Lite and Pro profiles. Register it with the API only after a supervised end-to-end provider test; queue-triggered power-on still requires fan clearance, cold-start WoL validation, and a separate controller pilot.
 7. Add multimodal and media services after explicit resource budgets and scheduling policy exist.
 
 Do not bind profile policy to Qwen3.8 names or flags. Qwen4 should enter as a new catalog profile with its own compatibility and qualification record.

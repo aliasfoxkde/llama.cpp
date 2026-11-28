@@ -1,8 +1,8 @@
 # T5500 On-Demand Inference Plan
 
-**Status:** planning only. The T5500 is off and has a reported startup fan fault. Do not automate power-on or serve model requests from it until that fault is repaired and verified.
+**Status:** manual-start model presets are installed on the T5500; queue-driven provider routing and power control remain planning work. As of November 28 it is online for supervised use, but its processor-fan sensor still reads 0 RPM. Automatic power-on and unattended job serving remain disabled until the fan/POST condition is physically diagnosed and cleared. See the [current audit](T5500-BURST-COMPUTE-AUDIT-2026-11-27.md), [route setup](T5500-PROFILE-SETUP-2026-11-28.md), and [burst-compute roadmap](T5500-BURST-COMPUTE-ROADMAP.md).
 
-**Updated:** 2026-11-20
+**Updated:** 2026-11-28 (manual profile setup; original planning snapshot dated 2026-11-20)
 
 This plan describes a cold-standby provider that accepts queued requests while powered off, starts only when work is eligible, and shuts down after a measured idle period. Its power target is at least 95% less energy than leaving the host on continuously, measured over a representative period. This is a goal, not a guarantee.
 

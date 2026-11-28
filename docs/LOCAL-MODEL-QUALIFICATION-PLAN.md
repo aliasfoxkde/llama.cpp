@@ -24,7 +24,8 @@ The main model families under test are:
 
 - **Turbo:** current Qwen3.6-35B-A3B REAP/MTP profile on the Fedora `llama-mst` build.
 - **Ultra:** Qwen3.8-27B IQ3_S-MTP, using the exact local GGUF and its matching projector where required.
-- **Pro candidate:** Qwen3.8-Flash-Next Gyro-S using a pinned Strata engine and the supported Gyro files.
+- **Pro:** Inkling 2 Mini SQ-10 on Strata. T5500 throughput is qualified; Fedora RTX 5060 Ti/Strata or Basalt performance and task quality still need a maintenance-window run.
+- **Separate experimental candidate:** Qwen3.8-Flash-Next Gyro-S, using a pinned Strata engine and the supported Gyro files. Keep this outside the Pro alias until it passes its own quality and compatibility gates.
 - **Lite:** Qwen3.8-2B profile as a fallback candidate, preferably tested on CPU or separate resources if it must remain available while another model uses the GPU.
 
 Do not test Project Maya as part of this qualification plan. Strata is the selected runtime for the Gyro-S experiment. Other llama.cpp forks remain candidates only when the measured bottleneck matches their optimization.

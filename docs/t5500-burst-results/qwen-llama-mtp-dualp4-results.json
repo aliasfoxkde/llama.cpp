@@ -1,0 +1,110 @@
+[
+  {
+    "concurrency": 1,
+    "aggregate_tps": 29.54,
+    "wall_s": 4.333,
+    "total_tokens": 128,
+    "avg_ttft_s": 1.42,
+    "p95_ttft_s": 1.42,
+    "avg_latency_s": 4.331,
+    "p95_latency_s": 4.331,
+    "avg_req_tps": 29.56,
+    "errors": []
+  },
+  {
+    "concurrency": 2,
+    "aggregate_tps": 58.55,
+    "wall_s": 4.373,
+    "total_tokens": 256,
+    "avg_ttft_s": 0.821,
+    "p95_ttft_s": 1.406,
+    "avg_latency_s": 3.753,
+    "p95_latency_s": 4.371,
+    "avg_req_tps": 35.06,
+    "errors": []
+  },
+  {
+    "concurrency": 3,
+    "aggregate_tps": 62.68,
+    "wall_s": 6.127,
+    "total_tokens": 384,
+    "avg_ttft_s": 0.819,
+    "p95_ttft_s": 1.743,
+    "avg_latency_s": 5.135,
+    "p95_latency_s": 6.126,
+    "avg_req_tps": 27.26,
+    "errors": []
+  },
+  {
+    "concurrency": 4,
+    "aggregate_tps": 83.28,
+    "wall_s": 6.148,
+    "total_tokens": 512,
+    "avg_ttft_s": 0.952,
+    "p95_ttft_s": 1.737,
+    "avg_latency_s": 5.652,
+    "p95_latency_s": 6.146,
+    "avg_req_tps": 22.8,
+    "errors": []
+  },
+  {
+    "concurrency": 5,
+    "aggregate_tps": 96.42,
+    "wall_s": 6.637,
+    "total_tokens": 640,
+    "avg_ttft_s": 1.048,
+    "p95_ttft_s": 1.145,
+    "avg_latency_s": 6.086,
+    "p95_latency_s": 6.637,
+    "avg_req_tps": 21.26,
+    "errors": []
+  },
+  {
+    "concurrency": 6,
+    "aggregate_tps": 109.27,
+    "wall_s": 7.028,
+    "total_tokens": 768,
+    "avg_ttft_s": 1.31,
+    "p95_ttft_s": 1.487,
+    "avg_latency_s": 6.83,
+    "p95_latency_s": 7.027,
+    "avg_req_tps": 18.76,
+    "errors": []
+  },
+  {
+    "concurrency": 7,
+    "aggregate_tps": 124.69,
+    "wall_s": 7.186,
+    "total_tokens": 896,
+    "avg_ttft_s": 1.053,
+    "p95_ttft_s": 1.472,
+    "avg_latency_s": 7.08,
+    "p95_latency_s": 7.184,
+    "avg_req_tps": 18.08,
+    "errors": []
+  },
+  {
+    "concurrency": 8,
+    "aggregate_tps": 145.19,
+    "wall_s": 7.053,
+    "total_tokens": 1024,
+    "avg_ttft_s": 0.899,
+    "p95_ttft_s": 0.928,
+    "avg_latency_s": 6.888,
+    "p95_latency_s": 7.051,
+    "avg_req_tps": 18.59,
+    "errors": []
+  },
+  {
+    "concurrency": 9,
+    "aggregate_tps": 113.57,
+    "wall_s": 10.143,
+    "total_tokens": 1152,
+    "avg_ttft_s": 1.516,
+    "p95_ttft_s": 7.14,
+    "avg_latency_s": 7.428,
+    "p95_latency_s": 10.137,
+    "avg_req_tps": 17.46,
+    "errors": []
+  }
+]

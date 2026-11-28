@@ -1,0 +1,14 @@
+[Unit]
+Description=T5500 Lite Qwen3.8-2B CPU fallback
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/mkinney/repos/llama.cpp/build/bin/llama-server -m /home/mkinney/models/Qwen3.8-2B-Lite/Qwen3.8-2B-Q4_K_M.gguf --alias Lite --device none -ngl 0 --host 192.168.0.203 --port 8186 --api-key-file /etc/t5500/llama-api-key -c 131072 -np 4 -b 1024 -ub 256 -t 12 -tb 12 --predict 2048 --no-cache-prompt --jinja --reasoning off --no-webui
+Restart=no
+TimeoutStopSec=45
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target

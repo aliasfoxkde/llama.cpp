@@ -1,0 +1,38 @@
+[
+  {
+    "concurrency": 1,
+    "aggregate_tps": 26.33,
+    "wall_s": 4.86,
+    "total_tokens": 128,
+    "avg_ttft_s": 1.52,
+    "p95_ttft_s": 1.52,
+    "avg_latency_s": 4.858,
+    "p95_latency_s": 4.858,
+    "avg_req_tps": 26.35,
+    "errors": []
+  },
+  {
+    "concurrency": 2,
+    "aggregate_tps": 52.65,
+    "wall_s": 4.862,
+    "total_tokens": 256,
+    "avg_ttft_s": 0.881,
+    "p95_ttft_s": 1.526,
+    "avg_latency_s": 4.198,
+    "p95_latency_s": 4.861,
+    "avg_req_tps": 31.28,
+    "errors": []
+  },
+  {
+    "concurrency": 3,
+    "aggregate_tps": 47.38,
+    "wall_s": 8.105,
+    "total_tokens": 384,
+    "avg_ttft_s": 0.875,
+    "p95_ttft_s": 1.878,
+    "avg_latency_s": 6.494,
+    "p95_latency_s": 8.103,
+    "avg_req_tps": 22.76,
+    "errors": []
+  }
+]

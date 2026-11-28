@@ -1,0 +1,66 @@
+[
+  {
+    "n_max": 1,
+    "c1": {
+      "aggregate_tps": 28.98,
+      "wall_s": 4.417,
+      "avg_req_tps": 29.0,
+      "avg_ttft_s": 1.124,
+      "avg_latency_s": 4.414,
+      "tokens": 128
+    },
+    "c8": {
+      "aggregate_tps": 91.52,
+      "wall_s": 11.189,
+      "avg_req_tps": 12.24,
+      "avg_ttft_s": 2.519,
+      "avg_latency_s": 10.487,
+      "tokens": 1024
+    },
+    "mean_draft_acceptance": 0.7143
+  },
+  {
+    "n_max": 2,
+    "c1": {
+      "aggregate_tps": 31.41,
+      "wall_s": 4.075,
+      "avg_req_tps": 31.42,
+      "avg_ttft_s": 1.137,
+      "avg_latency_s": 4.074,
+      "tokens": 128
+    },
+    "c8": {
+      "aggregate_tps": 94.94,
+      "wall_s": 10.786,
+      "avg_req_tps": 12.95,
+      "avg_ttft_s": 2.541,
+      "avg_latency_s": 9.923,
+      "tokens": 1024
+    },
+    "mean_draft_acceptance": 0.6407
+  },
+  {
+    "n_max": 3,
+    "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+  },
+  {
+    "n_max": 4,
+    "error": "RuntimeError('server exited during startup')"
+  },
+  {
+    "n_max": 5,
+    "error": "RuntimeError('server exited during startup')"
+  },
+  {
+    "n_max": 6,
+    "error": "RuntimeError('server exited during startup')"
+  },
+  {
+    "n_max": 7,
+    "error": "RuntimeError('server exited during startup')"
+  },
+  {
+    "n_max": 8,
+    "error": "RuntimeError('server exited during startup')"
+  }
+]
