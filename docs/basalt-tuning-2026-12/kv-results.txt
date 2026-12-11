@@ -1,0 +1,85 @@
+KV sweep start Thu Dec 10 11:47:16 PM CST 2026 best-dmtp-spec=8
+documented: dflash2 spec7 c4 int8 744-757, nvfp4 722; c1 warm all ~390-420
+Dec 10 23:47:17 fedora basalt[3207677]: [server] error: the SSD is kept awake while rows are read: one page of the table after 40 ms without a read, until 60 s after the last request
+Dec 10 23:47:17 fedora basalt[3208044]: [server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+Dec 10 23:47:18 fedora basalt[3208044]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dflash2 spec=7 kv=int8 Thu Dec 10 11:47:41 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15146 MiB, 16311 MiB, 0 %, 27.79 W, 44
+    PID   RSS    VSZ %CPU
+3208082 15349736 87732512 127
+               total        used        free      shared  buff/cache   available
+Mem:           31838       22072         370        2611       12488        9766
+== dflash2 spec=7 kv=int8 conc=1 Thu Dec 10 11:47:41 PM CST 2026
+c=1 round=0 wall=3.3s tokens=1024 agg_tps=311.0 per_req_tps=311 lat_min=3.3 lat_med=3.3 lat_max=3.3 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=407.5 per_req_tps=408 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== dflash2 spec=7 kv=int8 conc=4 Thu Dec 10 11:47:47 PM CST 2026
+c=4 round=0 wall=4.5s tokens=4096 agg_tps=900.7 per_req_tps=226 lat_min=4.5 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=4.5s tokens=4096 agg_tps=912.3 per_req_tps=229 lat_min=4.4 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+-- overhead dflash2 spec=7 kv=int8-after-bench Thu Dec 10 11:47:56 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15128 MiB, 16311 MiB, 100 %, 138.38 W, 63
+    PID   RSS    VSZ %CPU
+3208082 16008456 88398832 547
+               total        used        free      shared  buff/cache   available
+Mem:           31838       22175         970        2610       11824        9663
+Dec 10 23:47:57 fedora basalt[3211881]: [server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+Dec 10 23:47:58 fedora basalt[3211881]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=nvfp4 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dflash2 spec=7 kv=nvfp4 Thu Dec 10 11:48:34 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15150 MiB, 16311 MiB, 0 %, 22.71 W, 43
+    PID   RSS    VSZ %CPU
+3211921 15129704 82975112 98.1
+               total        used        free      shared  buff/cache   available
+Mem:           31838       20390        3592        2388       10704       11447
+== dflash2 spec=7 kv=nvfp4 conc=1 Thu Dec 10 11:48:34 PM CST 2026
+c=1 round=0 wall=3.3s tokens=1024 agg_tps=311.9 per_req_tps=312 lat_min=3.3 lat_med=3.3 lat_max=3.3 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=409.6 per_req_tps=410 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== dflash2 spec=7 kv=nvfp4 conc=4 Thu Dec 10 11:48:40 PM CST 2026
+c=4 round=0 wall=4.5s tokens=4096 agg_tps=904.9 per_req_tps=227 lat_min=4.5 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=4.5s tokens=4096 agg_tps=904.3 per_req_tps=227 lat_min=4.5 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+-- overhead dflash2 spec=7 kv=nvfp4-after-bench Thu Dec 10 11:48:49 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15126 MiB, 16311 MiB, 99 %, 138.26 W, 62
+    PID   RSS    VSZ %CPU
+3211921 15797892 83636720 436
+               total        used        free      shared  buff/cache   available
+Mem:           31838       21255        2537        2391       10898       10582
+Dec 10 23:48:50 fedora basalt[3213273]: [server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+Dec 10 23:48:51 fedora basalt[3213273]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dmtp spec=8 kv=int8 Thu Dec 10 11:49:16 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15050 MiB, 16311 MiB, 0 %, 23.14 W, 44
+    PID   RSS    VSZ %CPU
+3213311 16604576 87812860 325
+               total        used        free      shared  buff/cache   available
+Mem:           31838       21049        1149        2326       12426       10788
+== dmtp spec=8 kv=int8 conc=1 Thu Dec 10 11:49:16 PM CST 2026
+c=1 round=0 wall=4.1s tokens=1024 agg_tps=247.3 per_req_tps=247 lat_min=4.1 lat_med=4.1 lat_max=4.1 finishes=['length']
+c=1 round=1 wall=2.9s tokens=1024 agg_tps=354.8 per_req_tps=355 lat_min=2.9 lat_med=2.9 lat_max=2.9 finishes=['length']
+== dmtp spec=8 kv=int8 conc=4 Thu Dec 10 11:49:23 PM CST 2026
+c=4 round=0 wall=5.8s tokens=4096 agg_tps=711.6 per_req_tps=184 lat_min=5.5 lat_med=5.5 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.6s tokens=4096 agg_tps=623.5 per_req_tps=157 lat_min=6.5 lat_med=6.5 lat_max=6.6 finishes=['length', 'length', 'length', 'length']
+-- overhead dmtp spec=8 kv=int8-after-bench Thu Dec 10 11:49:36 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15136 MiB, 16311 MiB, 92 %, 122.32 W, 62
+    PID   RSS    VSZ %CPU
+3213311 17712592 88571916 748
+               total        used        free      shared  buff/cache   available
+Mem:           31838       21763         622        2326       12239       10075
+Dec 10 23:49:37 fedora basalt[3214359]: [server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+Dec 10 23:49:38 fedora basalt[3214359]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=nvfp4 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dmtp spec=8 kv=nvfp4 Thu Dec 10 11:50:05 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15068 MiB, 16311 MiB, 0 %, 23.17 W, 45
+    PID   RSS    VSZ %CPU
+3214397 17253332 83094296 351
+               total        used        free      shared  buff/cache   available
+Mem:           31838       20143        1575        2149       12730       11694
+== dmtp spec=8 kv=nvfp4 conc=1 Thu Dec 10 11:50:05 PM CST 2026
+c=1 round=0 wall=3.7s tokens=1024 agg_tps=273.2 per_req_tps=273 lat_min=3.7 lat_med=3.7 lat_max=3.7 finishes=['length']
+c=1 round=1 wall=2.7s tokens=1024 agg_tps=377.3 per_req_tps=377 lat_min=2.7 lat_med=2.7 lat_max=2.7 finishes=['length']
+== dmtp spec=8 kv=nvfp4 conc=4 Thu Dec 10 11:50:12 PM CST 2026
+c=4 round=0 wall=5.8s tokens=4096 agg_tps=703.4 per_req_tps=185 lat_min=5.4 lat_med=5.5 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.8s tokens=4096 agg_tps=709.8 per_req_tps=178 lat_min=5.7 lat_med=5.8 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+-- overhead dmtp spec=8 kv=nvfp4-after-bench Thu Dec 10 11:50:23 PM CST 2026
+NVIDIA GeForce RTX 5060 Ti, 15126 MiB, 16311 MiB, 96 %, 120.50 W, 62
+    PID   RSS    VSZ %CPU
+3214397 18041248 83837440 742
+               total        used        free      shared  buff/cache   available
+Mem:           31838       21153         511        2149       13007       10684
+KV SWEEP COMPLETE Thu Dec 10 11:50:23 PM CST 2026
+RESTORED Thu Dec 10 11:50:24 PM CST 2026

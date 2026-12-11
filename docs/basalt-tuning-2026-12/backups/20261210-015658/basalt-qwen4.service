@@ -1,0 +1,19 @@
+[Unit]
+Description=Basalt Qwen4-35B-A3B Turbo backend
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mkinney/.local/share/basalt/0.7.1/basalt-v0.7.1-linux-x64
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/mkinney/.local/share/basalt/0.7.1/basalt-v0.7.1-linux-x64/bin/basalt serve --config /home/mkinney/.config/basalt/qwen4-v071-optimized.json
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=120
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,124 @@
+PHASE A max-running/proxy combos (bench via proxy :8082)
+Dec 10 02:41:42 fedora basalt[4185021]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=2 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20540        4991        2752        9519       11298
+== maxrun=2 proxy=2 conc=2 rounds=1 Thu Dec 10 02:42:04 AM CST 2026
+c=2 round=0 wall=5.4s tokens=2048 agg_tps=377.6 per_req_tps=266 lat_min=3.0 lat_med=5.4 lat_max=5.4 finishes=['length', 'length']
+== maxrun=2 proxy=2 conc=4 rounds=1 Thu Dec 10 02:42:09 AM CST 2026
+c=4 round=0 wall=9.3s tokens=4096 agg_tps=439.0 per_req_tps=226 lat_min=2.4 lat_med=7.0 lat_max=9.3 finishes=['length', 'length', 'length', 'length']
+== maxrun=2 proxy=2 conc=8 rounds=1 Thu Dec 10 02:42:18 AM CST 2026
+c=8 round=0 wall=18.7s tokens=8192 agg_tps=438.6 per_req_tps=149 lat_min=2.3 lat_med=11.7 lat_max=18.7 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+Dec 10 02:42:39 fedora basalt[4185836]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=4 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20586        4944        2636        9404       11251
+== maxrun=4 proxy=4 conc=2 rounds=1 Thu Dec 10 02:43:00 AM CST 2026
+c=2 round=0 wall=5.4s tokens=2048 agg_tps=377.5 per_req_tps=265 lat_min=3.0 lat_med=5.4 lat_max=5.4 finishes=['length', 'length']
+== maxrun=4 proxy=4 conc=4 rounds=1 Thu Dec 10 02:43:06 AM CST 2026
+c=4 round=0 wall=9.4s tokens=4096 agg_tps=435.2 per_req_tps=228 lat_min=2.3 lat_med=7.1 lat_max=9.4 finishes=['length', 'length', 'length', 'length']
+== maxrun=4 proxy=4 conc=8 rounds=1 Thu Dec 10 02:43:15 AM CST 2026
+c=8 round=0 wall=18.8s tokens=8192 agg_tps=436.4 per_req_tps=148 lat_min=2.4 lat_med=11.7 lat_max=18.8 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+PHASE B checkpoint-pool (maxrun=4, direct :8080, conc=4)
+Dec 10 02:43:36 fedora basalt[4186664]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=2048MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=4 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       21340        4188        2636        9406       10498
+== checkpoint=2048 conc=4 rounds=2 Thu Dec 10 02:43:57 AM CST 2026
+c=4 round=0 wall=6.4s tokens=4096 agg_tps=638.9 per_req_tps=161 lat_min=6.4 lat_med=6.4 lat_max=6.4 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.7s tokens=4096 agg_tps=719.0 per_req_tps=181 lat_min=5.6 lat_med=5.7 lat_max=5.7 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:44:11 fedora basalt[4187289]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=4096MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=4 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       21610        3917        2636        9407       10227
+== checkpoint=4096 conc=4 rounds=2 Thu Dec 10 02:44:33 AM CST 2026
+c=4 round=0 wall=6.3s tokens=4096 agg_tps=648.0 per_req_tps=162 lat_min=6.3 lat_med=6.3 lat_max=6.3 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.8s tokens=4096 agg_tps=702.3 per_req_tps=178 lat_min=5.7 lat_med=5.8 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+PHASE C MTP drafter spec sweep (maxrun=4..8 direct)
+Dec 10 02:44:47 fedora basalt[4187974]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=2 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20322        5080        2360        9257       11516
+== mtp spec=2 conc=1 rounds=2 Thu Dec 10 02:45:10 AM CST 2026
+c=1 round=0 wall=6.7s tokens=1024 agg_tps=153.5 per_req_tps=154 lat_min=6.7 lat_med=6.7 lat_max=6.7 finishes=['length']
+c=1 round=1 wall=6.0s tokens=1024 agg_tps=171.8 per_req_tps=172 lat_min=6.0 lat_med=6.0 lat_max=6.0 finishes=['length']
+== mtp spec=2 conc=4 rounds=1 Thu Dec 10 02:45:23 AM CST 2026
+c=4 round=0 wall=11.0s tokens=4096 agg_tps=370.7 per_req_tps=93 lat_min=11.0 lat_med=11.0 lat_max=11.0 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:45:36 fedora basalt[4188603]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=3 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20363        5029        2361        9267       11474
+== mtp spec=3 conc=1 rounds=2 Thu Dec 10 02:45:59 AM CST 2026
+c=1 round=0 wall=5.9s tokens=1024 agg_tps=174.1 per_req_tps=174 lat_min=5.9 lat_med=5.9 lat_max=5.9 finishes=['length']
+c=1 round=1 wall=5.4s tokens=1024 agg_tps=188.6 per_req_tps=189 lat_min=5.4 lat_med=5.4 lat_max=5.4 finishes=['length']
+== mtp spec=3 conc=4 rounds=1 Thu Dec 10 02:46:10 AM CST 2026
+c=4 round=0 wall=10.4s tokens=4096 agg_tps=395.3 per_req_tps=101 lat_min=10.1 lat_med=10.1 lat_max=10.4 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:46:23 fedora basalt[4189231]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=4 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20422        4967        2361        9269       11415
+== mtp spec=4 conc=1 rounds=2 Thu Dec 10 02:46:46 AM CST 2026
+c=1 round=0 wall=5.3s tokens=1024 agg_tps=192.5 per_req_tps=193 lat_min=5.3 lat_med=5.3 lat_max=5.3 finishes=['length']
+c=1 round=1 wall=4.9s tokens=1024 agg_tps=207.3 per_req_tps=207 lat_min=4.9 lat_med=4.9 lat_max=4.9 finishes=['length']
+== mtp spec=4 conc=4 rounds=1 Thu Dec 10 02:46:56 AM CST 2026
+c=4 round=0 wall=10.7s tokens=4096 agg_tps=382.2 per_req_tps=96 lat_min=10.4 lat_med=10.7 lat_max=10.7 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:47:09 fedora basalt[4189822]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=5 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20377        4998        2429        9353       11461
+== mtp spec=5 conc=1 rounds=2 Thu Dec 10 02:47:32 AM CST 2026
+c=1 round=0 wall=5.4s tokens=1024 agg_tps=188.6 per_req_tps=189 lat_min=5.4 lat_med=5.4 lat_max=5.4 finishes=['length']
+c=1 round=1 wall=4.7s tokens=1024 agg_tps=217.0 per_req_tps=217 lat_min=4.7 lat_med=4.7 lat_max=4.7 finishes=['length']
+== mtp spec=5 conc=4 rounds=1 Thu Dec 10 02:47:42 AM CST 2026
+c=4 round=0 wall=11.0s tokens=4096 agg_tps=372.9 per_req_tps=97 lat_min=10.4 lat_med=10.5 lat_max=11.0 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:47:55 fedora basalt[4190537]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=6 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20421        4953        2426        9351       11417
+== mtp spec=6 conc=1 rounds=2 Thu Dec 10 02:48:19 AM CST 2026
+c=1 round=0 wall=5.5s tokens=1024 agg_tps=185.7 per_req_tps=186 lat_min=5.5 lat_med=5.5 lat_max=5.5 finishes=['length']
+c=1 round=1 wall=5.0s tokens=1024 agg_tps=206.3 per_req_tps=206 lat_min=5.0 lat_med=5.0 lat_max=5.0 finishes=['length']
+== mtp spec=6 conc=4 rounds=1 Thu Dec 10 02:48:29 AM CST 2026
+c=4 round=0 wall=10.9s tokens=4096 agg_tps=374.4 per_req_tps=97 lat_min=10.4 lat_med=10.5 lat_max=10.9 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:48:42 fedora basalt[4191218]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20739        4634        2426        9352       11099
+== mtp spec=7 conc=1 rounds=2 Thu Dec 10 02:49:05 AM CST 2026
+c=1 round=0 wall=5.5s tokens=1024 agg_tps=186.1 per_req_tps=186 lat_min=5.5 lat_med=5.5 lat_max=5.5 finishes=['length']
+c=1 round=1 wall=4.5s tokens=1024 agg_tps=225.5 per_req_tps=226 lat_min=4.5 lat_med=4.5 lat_max=4.5 finishes=['length']
+== mtp spec=7 conc=4 rounds=1 Thu Dec 10 02:49:16 AM CST 2026
+c=4 round=0 wall=11.8s tokens=4096 agg_tps=348.0 per_req_tps=90 lat_min=10.9 lat_med=11.7 lat_max=11.8 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:49:29 fedora basalt[4191913]: [server] Turbo  drafter=mtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20400        4973        2421        9346       11437
+== mtp spec=8 conc=1 rounds=2 Thu Dec 10 02:49:51 AM CST 2026
+c=1 round=0 wall=5.5s tokens=1024 agg_tps=185.3 per_req_tps=185 lat_min=5.5 lat_med=5.5 lat_max=5.5 finishes=['length']
+c=1 round=1 wall=5.6s tokens=1024 agg_tps=182.8 per_req_tps=183 lat_min=5.6 lat_med=5.6 lat_max=5.6 finishes=['length']
+== mtp spec=8 conc=4 rounds=1 Thu Dec 10 02:50:02 AM CST 2026
+c=4 round=0 wall=11.0s tokens=4096 agg_tps=372.2 per_req_tps=97 lat_min=10.1 lat_med=10.9 lat_max=11.0 finishes=['length', 'length', 'length', 'length']
+PHASE D KV cache types (spec7 dflash2 maxrun=8 direct)
+Dec 10 02:50:15 fedora basalt[4192633]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=q4_0 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20259        5110        2420        9349       11579
+== kv=q4_0 conc=1 rounds=2 Thu Dec 10 02:50:40 AM CST 2026
+c=1 round=0 wall=3.0s tokens=1024 agg_tps=341.6 per_req_tps=342 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=405.5 per_req_tps=406 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== kv=q4_0 conc=4 rounds=1 Thu Dec 10 02:50:46 AM CST 2026
+c=4 round=0 wall=5.7s tokens=4096 agg_tps=723.6 per_req_tps=183 lat_min=5.5 lat_med=5.6 lat_max=5.7 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:50:53 fedora basalt[4193254]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=k8v4 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20284        5081        2420        9353       11553
+== kv=k8v4 conc=1 rounds=2 Thu Dec 10 02:51:12 AM CST 2026
+c=1 round=0 wall=3.1s tokens=1024 agg_tps=328.8 per_req_tps=329 lat_min=3.1 lat_med=3.1 lat_max=3.1 finishes=['length']
+c=1 round=1 wall=2.6s tokens=1024 agg_tps=387.4 per_req_tps=388 lat_min=2.6 lat_med=2.6 lat_max=2.6 finishes=['length']
+== kv=k8v4 conc=4 rounds=1 Thu Dec 10 02:51:18 AM CST 2026
+c=4 round=0 wall=10.2s tokens=4096 agg_tps=403.3 per_req_tps=101 lat_min=10.1 lat_med=10.1 lat_max=10.2 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:51:30 fedora basalt[4193817]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=k8v5 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20269        5081        2455        9403       11569
+== kv=k8v5 conc=1 rounds=2 Thu Dec 10 02:51:52 AM CST 2026
+c=1 round=0 wall=3.1s tokens=1024 agg_tps=328.8 per_req_tps=329 lat_min=3.1 lat_med=3.1 lat_max=3.1 finishes=['length']
+c=1 round=1 wall=2.6s tokens=1024 agg_tps=390.0 per_req_tps=390 lat_min=2.6 lat_med=2.6 lat_max=2.6 finishes=['length']
+== kv=k8v5 conc=4 rounds=1 Thu Dec 10 02:51:57 AM CST 2026
+c=4 round=0 wall=5.8s tokens=4096 agg_tps=709.5 per_req_tps=178 lat_min=5.7 lat_med=5.8 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+Dec 10 02:52:05 fedora basalt[415]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=nvfp4 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+Mem:           31838       20368        4979        2421        9372       11470
+== kv=nvfp4 conc=1 rounds=2 Thu Dec 10 02:52:28 AM CST 2026
+c=1 round=0 wall=3.0s tokens=1024 agg_tps=343.8 per_req_tps=344 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=406.6 per_req_tps=407 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== kv=nvfp4 conc=4 rounds=1 Thu Dec 10 02:52:34 AM CST 2026
+c=4 round=0 wall=5.7s tokens=4096 agg_tps=722.3 per_req_tps=182 lat_min=5.6 lat_med=5.6 lat_max=5.7 finishes=['length', 'length', 'length', 'length']
+MATRIX COMPLETE Thu Dec 10 02:52:40 AM CST 2026
+RESTORED prod Thu Dec 10 02:52:41 AM CST 2026

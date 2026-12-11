@@ -1,0 +1,51 @@
+threads sweep start Fri Dec 11 12:02:09 AM CST 2026 best=8 MR=16 direct :8080 1024tok; documented MR48 agg peak c4 ~750 (0.7.2)
+===== dflash2 spec=7 kv=int8 mr=16 ok=1 Fri Dec 11 12:02:36 AM CST 2026
+Dec 11 00:02:11 fedora basalt[3256903]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=16 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+15148 MiB, 16311 MiB, 22.09 W, 44
+expert_slots: 6748 commit: fc721dec25
+Mem:           31838       21721         256        2660       12980       10116
+== dflash2 spec=7 kv=int8 mr=16 conc=2 rounds=2 Fri Dec 11 12:02:36 AM CST 2026
+c=2 round=0 wall=5.9s tokens=2048 agg_tps=345.6 per_req_tps=174 lat_min=5.8 lat_med=5.9 lat_max=5.9 finishes=['length', 'length']
+c=2 round=1 wall=3.6s tokens=2048 agg_tps=573.8 per_req_tps=287 lat_min=3.6 lat_med=3.6 lat_max=3.6 finishes=['length', 'length']
+== dflash2 spec=7 kv=int8 mr=16 conc=4 rounds=2 Fri Dec 11 12:02:46 AM CST 2026
+c=4 round=0 wall=4.4s tokens=4096 agg_tps=925.3 per_req_tps=232 lat_min=4.4 lat_med=4.4 lat_max=4.4 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=4.8s tokens=4096 agg_tps=848.2 per_req_tps=215 lat_min=4.7 lat_med=4.8 lat_max=4.8 finishes=['length', 'length', 'length', 'length']
+== dflash2 spec=7 kv=int8 mr=16 conc=8 rounds=1 Fri Dec 11 12:02:55 AM CST 2026
+c=8 round=0 wall=9.4s tokens=8192 agg_tps=869.0 per_req_tps=109 lat_min=9.4 lat_med=9.4 lat_max=9.4 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+== dflash2 spec=7 kv=int8 mr=16 conc=16 rounds=1 Fri Dec 11 12:03:05 AM CST 2026
+c=16 round=0 wall=21.4s tokens=16384 agg_tps=765.7 per_req_tps=48 lat_min=21.3 lat_med=21.4 lat_max=21.4 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+15126 MiB, 136.28 W, 66
+===== dflash2 spec=7 kv=nvfp4 mr=16 ok=1 Fri Dec 11 12:04:00 AM CST 2026
+Dec 11 00:03:29 fedora basalt[3263502]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=nvfp4 max-running=16 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+15150 MiB, 16311 MiB, 49.20 W, 46
+expert_slots: 6759 commit: fc721dec25
+Mem:           31838       21130        1246        2429       12363       10708
+== dflash2 spec=7 kv=nvfp4 mr=16 conc=2 rounds=2 Fri Dec 11 12:04:00 AM CST 2026
+c=2 round=0 wall=4.3s tokens=2048 agg_tps=473.8 per_req_tps=239 lat_min=4.3 lat_med=4.3 lat_max=4.3 finishes=['length', 'length']
+c=2 round=1 wall=3.4s tokens=2048 agg_tps=604.3 per_req_tps=303 lat_min=3.4 lat_med=3.4 lat_max=3.4 finishes=['length', 'length']
+== dflash2 spec=7 kv=nvfp4 mr=16 conc=4 rounds=2 Fri Dec 11 12:04:08 AM CST 2026
+c=4 round=0 wall=4.5s tokens=4096 agg_tps=916.9 per_req_tps=230 lat_min=4.4 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=4.6s tokens=4096 agg_tps=896.9 per_req_tps=228 lat_min=4.5 lat_med=4.5 lat_max=4.6 finishes=['length', 'length', 'length', 'length']
+== dflash2 spec=7 kv=nvfp4 mr=16 conc=8 rounds=1 Fri Dec 11 12:04:17 AM CST 2026
+c=8 round=0 wall=9.3s tokens=8192 agg_tps=877.0 per_req_tps=110 lat_min=9.3 lat_med=9.3 lat_max=9.3 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+== dflash2 spec=7 kv=nvfp4 mr=16 conc=16 rounds=1 Fri Dec 11 12:04:26 AM CST 2026
+c=16 round=0 wall=21.7s tokens=16384 agg_tps=756.4 per_req_tps=47 lat_min=21.6 lat_med=21.6 lat_max=21.7 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+15128 MiB, 137.34 W, 68
+===== dmtp spec=8 kv=int8 mr=16 ok=1 Fri Dec 11 12:05:24 AM CST 2026
+Dec 11 00:04:51 fedora basalt[3273200]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=16 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+15060 MiB, 16311 MiB, 23.06 W, 46
+expert_slots: 3573 commit: fc721dec25
+Mem:           31838       21061         316        2163       13123       10776
+== dmtp spec=8 kv=int8 mr=16 conc=2 rounds=2 Fri Dec 11 12:05:24 AM CST 2026
+c=2 round=0 wall=6.8s tokens=2048 agg_tps=301.8 per_req_tps=155 lat_min=6.5 lat_med=6.8 lat_max=6.8 finishes=['length', 'length']
+c=2 round=1 wall=5.8s tokens=2048 agg_tps=354.2 per_req_tps=179 lat_min=5.7 lat_med=5.8 lat_max=5.8 finishes=['length', 'length']
+== dmtp spec=8 kv=int8 mr=16 conc=4 rounds=2 Fri Dec 11 12:05:37 AM CST 2026
+c=4 round=0 wall=9.9s tokens=4096 agg_tps=415.1 per_req_tps=106 lat_min=9.5 lat_med=9.5 lat_max=9.9 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=8.9s tokens=4096 agg_tps=461.9 per_req_tps=117 lat_min=8.7 lat_med=8.8 lat_max=8.9 finishes=['length', 'length', 'length', 'length']
+== dmtp spec=8 kv=int8 mr=16 conc=8 rounds=1 Fri Dec 11 12:05:56 AM CST 2026
+c=8 round=0 wall=18.3s tokens=8192 agg_tps=446.9 per_req_tps=56 lat_min=18.1 lat_med=18.3 lat_max=18.3 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+== dmtp spec=8 kv=int8 mr=16 conc=16 rounds=1 Fri Dec 11 12:06:14 AM CST 2026
+c=16 round=0 wall=42.0s tokens=16384 agg_tps=390.2 per_req_tps=24 lat_min=41.8 lat_med=42.0 lat_max=42.0 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+15126 MiB, 113.41 W, 64
+THREADS SWEEP COMPLETE Fri Dec 11 12:06:56 AM CST 2026
+RESTORED Fri Dec 11 12:06:58 AM CST 2026

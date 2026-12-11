@@ -1,0 +1,48 @@
+checkpoint sweep start Thu Dec 10 11:35:10 PM CST 2026 best=8; documented c4: 512=744-757, 2048=639/719, 4096=648/702 (MemAvail 11.3G->10.5G->10.2G)
+Dec 10 23:35:10 fedora basalt[3122822]: [server] error: the SSD is kept awake while rows are read: one page of the table after 40 ms without a read, until 60 s after the last request
+Dec 10 23:35:12 fedora basalt[3123605]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dflash2 spec=7 cp=512
+Mem:           31838       20632         661        2643       13648       11205
+15150 MiB
+== dflash2 spec=7 cp=512 conc=1 Thu Dec 10 11:35:38 PM CST 2026
+c=1 round=0 wall=3.4s tokens=1024 agg_tps=300.9 per_req_tps=301 lat_min=3.4 lat_med=3.4 lat_max=3.4 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=405.4 per_req_tps=405 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== dflash2 spec=7 cp=512 conc=4 Thu Dec 10 11:35:44 PM CST 2026
+c=4 round=0 wall=5.7s tokens=4096 agg_tps=715.0 per_req_tps=181 lat_min=5.6 lat_med=5.7 lat_max=5.7 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.6s tokens=4096 agg_tps=728.6 per_req_tps=182 lat_min=5.6 lat_med=5.6 lat_max=5.6 finishes=['length', 'length', 'length', 'length']
+Mem:           31838       21587         332        2643       13021       10250
+Dec 10 23:35:58 fedora basalt[3130594]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=2048MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dflash2 spec=7 cp=2048
+Mem:           31838       21884         232        2642       12828        9953
+15150 MiB
+== dflash2 spec=7 cp=2048 conc=1 Thu Dec 10 11:36:23 PM CST 2026
+c=1 round=0 wall=3.1s tokens=1024 agg_tps=325.4 per_req_tps=326 lat_min=3.1 lat_med=3.1 lat_max=3.1 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=406.4 per_req_tps=406 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== dflash2 spec=7 cp=2048 conc=4 Thu Dec 10 11:36:29 PM CST 2026
+c=4 round=0 wall=5.5s tokens=4096 agg_tps=750.9 per_req_tps=188 lat_min=5.4 lat_med=5.5 lat_max=5.5 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.6s tokens=4096 agg_tps=725.1 per_req_tps=182 lat_min=5.6 lat_med=5.6 lat_max=5.6 finishes=['length', 'length', 'length', 'length']
+Mem:           31838       22658         565        2649       11724        9179
+Dec 10 23:36:42 fedora basalt[3136026]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dmtp spec=8 cp=512
+Mem:           31838       20556        1915        2379       12206       11282
+15054 MiB
+== dmtp spec=8 cp=512 conc=1 Thu Dec 10 11:37:15 PM CST 2026
+c=1 round=0 wall=4.2s tokens=1024 agg_tps=245.1 per_req_tps=245 lat_min=4.2 lat_med=4.2 lat_max=4.2 finishes=['length']
+c=1 round=1 wall=2.8s tokens=1024 agg_tps=361.1 per_req_tps=361 lat_min=2.8 lat_med=2.8 lat_max=2.8 finishes=['length']
+== dmtp spec=8 cp=512 conc=4 Thu Dec 10 11:37:22 PM CST 2026
+c=4 round=0 wall=7.2s tokens=4096 agg_tps=567.3 per_req_tps=145 lat_min=7.0 lat_med=7.0 lat_max=7.2 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=7.9s tokens=4096 agg_tps=519.0 per_req_tps=131 lat_min=7.8 lat_med=7.8 lat_max=7.9 finishes=['length', 'length', 'length', 'length']
+Mem:           31838       21489         315        2379       12873       10349
+Dec 10 23:37:39 fedora basalt[3140195]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=2048MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- overhead dmtp spec=8 cp=2048
+Mem:           31838       22037         314        2380       12327        9800
+15054 MiB
+== dmtp spec=8 cp=2048 conc=1 Thu Dec 10 11:38:06 PM CST 2026
+c=1 round=0 wall=3.9s tokens=1024 agg_tps=262.1 per_req_tps=262 lat_min=3.9 lat_med=3.9 lat_max=3.9 finishes=['length']
+c=1 round=1 wall=2.9s tokens=1024 agg_tps=356.6 per_req_tps=357 lat_min=2.9 lat_med=2.9 lat_max=2.9 finishes=['length']
+== dmtp spec=8 cp=2048 conc=4 Thu Dec 10 11:38:13 PM CST 2026
+c=4 round=0 wall=7.2s tokens=4096 agg_tps=565.1 per_req_tps=146 lat_min=6.9 lat_med=7.0 lat_max=7.2 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=7.9s tokens=4096 agg_tps=517.5 per_req_tps=130 lat_min=7.8 lat_med=7.9 lat_max=7.9 finishes=['length', 'length', 'length', 'length']
+Mem:           31838       22648         278        2361       11734        9189
+CHECKPOINT SWEEP COMPLETE Thu Dec 10 11:38:28 PM CST 2026
+RESTORED Thu Dec 10 11:38:30 PM CST 2026

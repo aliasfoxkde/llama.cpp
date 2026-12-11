@@ -1,0 +1,51 @@
+sys A/B start Fri Dec 11 01:03:51 AM CST 2026
+===== SYS-BASE Fri Dec 11 01:03:51 AM CST 2026
+-- snap SYS-BASE gov=powersave swappiness=60 powerlimit=180.00 W
+42, 3.68 W, 300 MHz, 405 MHz
+OPT label=SYS-BASE w=c1_count wall=3.1 prompt_tok=61 completion=1024 pred_tps=421.9 prompt_ms=176.6 windows=130 acc=100%
+OPT label=SYS-BASE w=c1_prose wall=8.1 prompt_tok=74 completion=1024 pred_tps=129.7 prompt_ms=175.3 windows=509 acc=62%
+OPT label=SYS-BASE w=c1_story wall=8.0 prompt_tok=57 completion=1024 pred_tps=132.6 prompt_ms=275.4 windows=591 acc=60%
+OPT label=SYS-BASE w=c1_code wall=6.0 prompt_tok=84 completion=1024 pred_tps=177.3 prompt_ms=229.8 windows=331 acc=69%
+-- snap SYS-BASE-after gov=powersave swappiness=60 powerlimit=180.00 W
+62, 116.15 W, 2865 MHz, 13801 MHz
+===== SYS-GOVPERF Fri Dec 11 01:04:17 AM CST 2026
+-- snap SYS-GOVPERF gov=performance swappiness=60 powerlimit=180.00 W
+55, 114.79 W, 2872 MHz, 13801 MHz
+OPT label=SYS-GOVPERF w=c1_count wall=2.6 prompt_tok=61 completion=1024 pred_tps=393.1 prompt_ms=17.5 windows=130 acc=100%
+OPT label=SYS-GOVPERF w=c1_prose wall=7.2 prompt_tok=74 completion=1024 pred_tps=143.3 prompt_ms=21.6 windows=511 acc=62%
+OPT label=SYS-GOVPERF w=c1_story wall=7.8 prompt_tok=57 completion=1024 pred_tps=131.2 prompt_ms=12.5 windows=605 acc=58%
+OPT label=SYS-GOVPERF w=c1_code wall=4.8 prompt_tok=84 completion=1024 pred_tps=213.2 prompt_ms=24.1 windows=281 acc=71%
+-- snap SYS-GOVPERF-after gov=performance swappiness=60 powerlimit=180.00 W
+64, 118.31 W, 2865 MHz, 13801 MHz
+===== SYS-SWAP10 Fri Dec 11 01:04:40 AM CST 2026
+-- snap SYS-SWAP10 gov=powersave swappiness=10 powerlimit=180.00 W
+54, 104.49 W, 2887 MHz, 13801 MHz
+OPT label=SYS-SWAP10 w=c1_count wall=2.5 prompt_tok=61 completion=1024 pred_tps=408.5 prompt_ms=21.8 windows=130 acc=100%
+OPT label=SYS-SWAP10 w=c1_prose wall=7.4 prompt_tok=74 completion=1024 pred_tps=139.4 prompt_ms=8.8 windows=523 acc=60%
+OPT label=SYS-SWAP10 w=c1_story wall=7.3 prompt_tok=57 completion=1024 pred_tps=141.2 prompt_ms=11.2 windows=554 acc=60%
+OPT label=SYS-SWAP10 w=c1_code wall=5.1 prompt_tok=84 completion=1024 pred_tps=203.4 prompt_ms=21.1 windows=303 acc=70%
+-- snap SYS-SWAP10-after gov=powersave swappiness=10 powerlimit=180.00 W
+65, 118.23 W, 2865 MHz, 13801 MHz
+===== SYS-POWER198 Fri Dec 11 01:05:03 AM CST 2026
+-- snap SYS-POWER198 gov=powersave swappiness=60 powerlimit=198.00 W
+54, 96.30 W, 2887 MHz, 13801 MHz
+OPT label=SYS-POWER198 w=c1_count wall=2.6 prompt_tok=61 completion=1024 pred_tps=403.5 prompt_ms=17.1 windows=130 acc=100%
+OPT label=SYS-POWER198 w=c1_prose wall=7.0 prompt_tok=74 completion=1024 pred_tps=145.7 prompt_ms=8.7 windows=510 acc=62%
+OPT label=SYS-POWER198 w=c1_story wall=7.3 prompt_tok=57 completion=1024 pred_tps=140.8 prompt_ms=13.4 windows=540 acc=61%
+OPT label=SYS-POWER198 w=c1_code wall=4.7 prompt_tok=84 completion=1024 pred_tps=217.6 prompt_ms=20.7 windows=260 acc=71%
+-- snap SYS-POWER198-after gov=powersave swappiness=60 powerlimit=198.00 W
+64, 119.67 W, 2865 MHz, 13801 MHz
+===== SYS-COMBO Fri Dec 11 01:05:25 AM CST 2026
+-- snap SYS-COMBO gov=performance swappiness=10 powerlimit=198.00 W
+54, 26.66 W, 2887 MHz, 13801 MHz
+OPT label=SYS-COMBO w=c1_count wall=2.6 prompt_tok=61 completion=1024 pred_tps=399.3 prompt_ms=18.2 windows=130 acc=100%
+OPT label=SYS-COMBO w=c1_prose wall=6.9 prompt_tok=74 completion=1024 pred_tps=149.3 prompt_ms=8.6 windows=488 acc=64%
+OPT label=SYS-COMBO w=c1_story wall=7.7 prompt_tok=57 completion=1024 pred_tps=133.4 prompt_ms=10.1 windows=593 acc=59%
+OPT label=SYS-COMBO w=c1_code wall=5.0 prompt_tok=84 completion=1024 pred_tps=205.6 prompt_ms=24.2 windows=281 acc=73%
+-- snap SYS-COMBO-after gov=performance swappiness=10 powerlimit=198.00 W
+64, 119.12 W, 2865 MHz, 13801 MHz
+SYS SWEEP COMPLETE Fri Dec 11 01:05:48 AM CST 2026
+OPT label=SYS-BASE2-restored w=c1_count wall=2.6 prompt_tok=61 completion=1024 pred_tps=398.1 prompt_ms=17.4 windows=130 acc=100%
+OPT label=SYS-BASE2-restored w=c1_prose wall=6.7 prompt_tok=74 completion=1024 pred_tps=153.9 prompt_ms=9.3 windows=466 acc=64%
+OPT label=SYS-BASE2-restored w=c1_story wall=7.3 prompt_tok=57 completion=1016 pred_tps=139.2 prompt_ms=10.2 windows=551 acc=61%
+OPT label=SYS-BASE2-restored w=c1_code wall=4.9 prompt_tok=84 completion=1024 pred_tps=209.3 prompt_ms=22.3 windows=288 acc=72%

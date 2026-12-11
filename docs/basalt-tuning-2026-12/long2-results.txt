@@ -1,0 +1,68 @@
+long2 start Fri Dec 11 12:30:30 AM CST 2026 fresh restart per measurement, varied text, 1024tok gen
+== kv=int8 target=16000 ok=1 Fri Dec 11 12:30:55 AM CST 2026 pre:
+15148 MiB, 22.26 W, 43
+expert_slots: 6798
+Mem:           31838       22300        1744        2620       10874        9537
+LONG2 label=kv-int8 target=16000 wall=8.2s prompt_tok=14233 cached=0 completion=796 prompt_ms=1948.9 pp_tps=7303 pred_tps=137.1 windows=412 draft_acc=61% finish=stop
+-- post:
+15126 MiB, 117.96 W, 58
+expert_slots: 6685
+Mem:           31838       22950        1237        2620       10731        8887
+Dec 11 00:31:04 fedora basalt[3413490]: [server] s1 done  pp=14233/0c 1.9s 7303t/s  tg=796 137.1t/s acc=61% dl=1.9  ttft=2.0s  end=stop  hit=98.8%  pcie=0.0%
+== kv=int8 target=32000 ok=1 Fri Dec 11 12:31:39 AM CST 2026 pre:
+15148 MiB, 20.71 W, 47
+expert_slots: 6798
+Mem:           31838       20404        3249        2621       11266       11433
+LONG2 label=kv-int8 target=32000 wall=11.9s prompt_tok=28487 cached=0 completion=1000 prompt_ms=4174.8 pp_tps=6824 pred_tps=137.7 windows=518 draft_acc=62% finish=stop
+-- post:
+15126 MiB, 120.08 W, 61
+expert_slots: 6591
+Mem:           31838       20848        1967        2621       12103       10989
+Dec 11 00:31:04 fedora basalt[3413490]: [server] s1 done  pp=14233/0c 1.9s 7303t/s  tg=796 137.1t/s acc=61% dl=1.9  ttft=2.0s  end=stop  hit=98.8%  pcie=0.0%
+Dec 11 00:31:51 fedora basalt[3415718]: [server] s1 done  pp=28487/0c 4.2s 6824t/s  tg=1000 137.7t/s acc=62% dl=1.9  ttft=4.2s  end=stop  hit=98.9%  pcie=0.0%
+== kv=int8 target=64000 ok=1 Fri Dec 11 12:32:21 AM CST 2026 pre:
+15148 MiB, 22.56 W, 44
+expert_slots: 6798
+Mem:           31838       20383        2949        2623       11589       11454
+LONG2 label=kv-int8 target=64000 wall=15.8s prompt_tok=57739 cached=0 completion=932 prompt_ms=7835.7 pp_tps=7369 pred_tps=124.4 windows=494 draft_acc=61% finish=stop
+-- post:
+15126 MiB, 115.13 W, 57
+expert_slots: 6389
+Mem:           31838       21025         260        2624       13637       10813
+Dec 11 00:31:51 fedora basalt[3415718]: [server] s1 done  pp=28487/0c 4.2s 6824t/s  tg=1000 137.7t/s acc=62% dl=1.9  ttft=4.2s  end=stop  hit=98.9%  pcie=0.0%
+Dec 11 00:32:36 fedora basalt[3417548]: [server] s1 done  pp=57739/0c 7.8s 7369t/s  tg=932 124.4t/s acc=61% dl=1.9  ttft=7.9s  end=stop  hit=98.4%  pcie=0.0%
+== kv=nvfp4 target=16000 ok=1 Fri Dec 11 12:33:10 AM CST 2026 pre:
+15150 MiB, 82.15 W, 44
+expert_slots: 6808
+Mem:           31838       20445        2547        2434       11740       11393
+LONG2 label=kv-nvfp4 target=16000 wall=8.5s prompt_tok=14234 cached=0 completion=805 prompt_ms=2135.0 pp_tps=6667 pred_tps=136.6 windows=378 draft_acc=62% finish=stop
+-- post:
+15126 MiB, 109.11 W, 55
+expert_slots: 6734
+Mem:           31838       20973        2050        2434       11709       10864
+Dec 11 00:32:36 fedora basalt[3417548]: [server] s1 done  pp=57739/0c 7.8s 7369t/s  tg=932 124.4t/s acc=61% dl=1.9  ttft=7.9s  end=stop  hit=98.4%  pcie=0.0%
+Dec 11 00:33:18 fedora basalt[3422355]: [server] s1 done  pp=14234/0c 2.1s 6667t/s  tg=805 136.6t/s acc=62% dl=2.1  ttft=2.2s  end=stop  hit=98.9%  pcie=0.0%
+== kv=nvfp4 target=32000 ok=1 Fri Dec 11 12:33:46 AM CST 2026 pre:
+15150 MiB, 36.35 W, 43
+expert_slots: 6808
+Mem:           31838       21083        1658        2434       11991       10755
+LONG2 label=kv-nvfp4 target=32000 wall=10.2s prompt_tok=28485 cached=0 completion=866 prompt_ms=3968.7 pp_tps=7177 pred_tps=149.9 windows=417 draft_acc=62% finish=stop
+-- post:
+15126 MiB, 119.63 W, 56
+expert_slots: 6675
+Mem:           31838       21651         281        2434       12800       10187
+Dec 11 00:33:18 fedora basalt[3422355]: [server] s1 done  pp=14234/0c 2.1s 6667t/s  tg=805 136.6t/s acc=62% dl=2.1  ttft=2.2s  end=stop  hit=98.9%  pcie=0.0%
+Dec 11 00:33:56 fedora basalt[3424451]: [server] s1 done  pp=28485/0c 4.0s 7177t/s  tg=866 149.9t/s acc=62% dl=2.1  ttft=4.0s  end=stop  hit=98.8%  pcie=0.0%
+== kv=nvfp4 target=64000 ok=1 Fri Dec 11 12:34:23 AM CST 2026 pre:
+15150 MiB, 31.17 W, 43
+expert_slots: 6808
+Mem:           31838       20079        2397        2434       12255       11758
+LONG2 label=kv-nvfp4 target=64000 wall=14.1s prompt_tok=57739 cached=0 completion=830 prompt_ms=7870.5 pp_tps=7336 pred_tps=142.9 windows=416 draft_acc=59% finish=stop
+-- post:
+15126 MiB, 120.34 W, 57
+expert_slots: 6557
+Mem:           31838       20483         291        2434       13958       11354
+Dec 11 00:33:56 fedora basalt[3424451]: [server] s1 done  pp=28485/0c 4.0s 7177t/s  tg=866 149.9t/s acc=62% dl=2.1  ttft=4.0s  end=stop  hit=98.8%  pcie=0.0%
+Dec 11 00:34:37 fedora basalt[3425529]: [server] s1 done  pp=57739/0c 7.9s 7336t/s  tg=830 142.9t/s acc=59% dl=2.0  ttft=7.9s  end=stop  hit=98.7%  pcie=0.0%
+LONG2 COMPLETE Fri Dec 11 12:34:37 AM CST 2026
+RESTORED Fri Dec 11 12:34:39 AM CST 2026

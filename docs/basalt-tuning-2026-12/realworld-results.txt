@@ -1,0 +1,82 @@
+realworld sweep start Fri Dec 11 12:25:24 AM CST 2026 config=dflash2 spec8 MR4 (prod), per-request reasoning_effort=none
+===== ARM kv=int8 ok=1 Fri Dec 11 12:25:50 AM CST 2026
+Dec 11 00:25:26 fedora basalt[3391738]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=4 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- snap kv=int8 loaded Fri Dec 11 12:25:51 AM CST 2026
+15148 MiB, 16311 MiB, 21.44 W, 41
+expert_slots: 6798
+Mem:           31838       21508         380        2675       13085       10329
+RESULT label=kv-int8 workload=count_struct wall=3.6s prompt_tok=61 cached=0 completion=1024 reasoning_tok=0 agg_tps=286.5 prompt_ms=216.2 pred_tps=364.6 windows=130 draft_acc=100% finish=length
+RESULT label=kv-int8 workload=prose_essay wall=7.6s prompt_tok=74 cached=0 completion=1024 reasoning_tok=0 agg_tps=134.0 prompt_ms=176.5 pred_tps=137.5 windows=497 draft_acc=62% finish=length
+RESULT label=kv-int8 workload=story_unstruct wall=6.4s prompt_tok=57 cached=0 completion=834 reasoning_tok=0 agg_tps=130.6 prompt_ms=272.8 pred_tps=136.5 windows=450 draft_acc=59% finish=stop
+RESULT label=kv-int8 workload=code_unstruct wall=5.7s prompt_tok=84 cached=0 completion=1024 reasoning_tok=0 agg_tps=179.0 prompt_ms=220.4 pred_tps=186.4 windows=288 draft_acc=69% finish=length
+RESULT label=kv-int8 workload=advice_unstruct wall=7.3s prompt_tok=82 cached=0 completion=1024 reasoning_tok=0 agg_tps=139.4 prompt_ms=244.7 pred_tps=144.4 windows=502 draft_acc=63% finish=length
+RESULT label=kv-int8 workload=summarize_unstruct wall=3.4s prompt_tok=2091 cached=0 completion=442 reasoning_tok=0 agg_tps=131.2 prompt_ms=581.9 pred_tps=158.8 windows=179 draft_acc=60% finish=stop
+RESULT label=kv-int8 workload=c4_count_struct wall=6.3s prompt_tok=61 cached=56 completion=1024 reasoning_tok=0 agg_tps=161.4 prompt_ms=23.8 pred_tps=162.1 windows=131 draft_acc=99% finish=length
+RESULT label=kv-int8 workload=c4_code_unstruct wall=9.8s prompt_tok=84 cached=0 completion=1024 reasoning_tok=0 agg_tps=104.2 prompt_ms=202.9 pred_tps=109.6 windows=253 draft_acc=72% finish=length
+RESULT label=kv-int8 workload=c4_story_unstruct wall=13.1s prompt_tok=57 cached=0 completion=778 reasoning_tok=0 agg_tps=59.4 prompt_ms=187.5 pred_tps=60.7 windows=443 draft_acc=59% finish=stop
+RESULT label=kv-int8 workload=c4_prose_essay wall=13.4s prompt_tok=74 cached=69 completion=1024 reasoning_tok=0 agg_tps=76.5 prompt_ms=20.9 pred_tps=77.1 windows=464 draft_acc=65% finish=length
+RESULT label=kv-int8 workload=c4_agg wall=13.4s completion=3850 agg_tps=287.6
+RESULT label=kv-int8 workload=long16k wall=2.2s prompt_tok=12939 cached=0 completion=136 reasoning_tok=0 agg_tps=60.9 prompt_ms=1411.9 pred_tps=167.2 windows=44 draft_acc=71% finish=stop
+RESULT label=kv-int8 workload=long32k wall=4.0s prompt_tok=25827 cached=0 completion=174 reasoning_tok=0 agg_tps=43.6 prompt_ms=2913.3 pred_tps=163.3 windows=69 draft_acc=67% finish=stop
+RESULT label=kv-int8 workload=long64k wall=14.6s prompt_tok=51566 cached=0 completion=147 reasoning_tok=0 agg_tps=10.1 prompt_ms=13715.0 pred_tps=167.5 windows=53 draft_acc=71% finish=stop
+-- snap kv=int8 after-workloads Fri Dec 11 12:26:59 AM CST 2026
+15126 MiB, 16311 MiB, 66.79 W, 58
+expert_slots: 5838
+Mem:           31838       22735         479        2659       11743        9102
+-- journal done lines kv=int8 --
+Dec 11 00:25:54 fedora basalt[3391738]: [server] s1 done  pp=61/0c 0.2s  tg=1024 364.6t/s acc=100% dl=7.9  ttft=0.3s  end=length  hit=98.8%  pcie=0.0%
+Dec 11 00:26:02 fedora basalt[3391738]: [server] s2 done  pp=74/0c 0.2s  tg=1024 137.5t/s acc=62% dl=2.1  ttft=0.3s  end=length  hit=97.9%  pcie=0.0%
+Dec 11 00:26:08 fedora basalt[3391738]: [server] s3 done  pp=57/0c 0.3s  tg=834 136.5t/s acc=59% dl=1.9  ttft=0.3s  end=stop  hit=98.6%  pcie=0.0%
+Dec 11 00:26:14 fedora basalt[3391738]: [server] s4 done  pp=84/0c 0.2s  tg=1024 186.4t/s acc=69% dl=3.6  ttft=0.3s  end=length  hit=96.0%  pcie=0.0%
+Dec 11 00:26:21 fedora basalt[3391738]: [server] s1 done  pp=82/0c 0.2s  tg=1024 144.4t/s acc=63% dl=2.0  ttft=0.3s  end=length  hit=98.2%  pcie=0.0%
+Dec 11 00:26:25 fedora basalt[3391738]: [server] s2 done  pp=2091/0c 0.6s 3593t/s  tg=442 158.8t/s acc=60% dl=2.5  ttft=0.6s  end=stop  hit=98.5%  pcie=0.0%
+Dec 11 00:26:31 fedora basalt[3391738]: [server] s3 done  pp=61/56c 0.0s  tg=1024 162.1t/s acc=99% dl=7.8  ttft=0.1s  end=length  hit=92.7%  pcie=0.0%
+Dec 11 00:26:34 fedora basalt[3391738]: [server] s2 done  pp=84/0c 0.2s  tg=1024 109.6t/s acc=72% dl=4.0  ttft=0.6s  end=length  hit=93.5%  pcie=0.0%
+Dec 11 00:26:38 fedora basalt[3391738]: [server] s1 done  pp=57/0c 0.2s  tg=778 60.7t/s acc=59% dl=1.8  ttft=0.6s  end=stop  hit=94.4%  pcie=0.0%
+Dec 11 00:26:38 fedora basalt[3391738]: [server] s4 done  pp=74/69c 0.0s  tg=1024 77.1t/s acc=65% dl=2.2  ttft=0.6s  end=length  hit=94.4%  pcie=0.0%
+Dec 11 00:26:40 fedora basalt[3391738]: [server] s3 done  pp=12939/0c 1.4s 9164t/s  tg=136 167.2t/s acc=71% dl=3.1  ttft=1.5s  end=stop  hit=95.0%  pcie=0.0%
+Dec 11 00:26:44 fedora basalt[3391738]: [server] s2 done  pp=25827/0c 2.9s 8865t/s  tg=174 163.3t/s acc=67% dl=2.5  ttft=3.0s  end=stop  hit=98.4%  pcie=0.0%
+Dec 11 00:26:59 fedora basalt[3391738]: [server] s1 done  pp=51566/0c 13.7s 3760t/s  tg=147 167.5t/s acc=71% dl=2.8  ttft=13.8s  end=stop  hit=98.3%  pcie=0.0%
+===== ARM kv=nvfp4 ok=1 Fri Dec 11 12:27:31 AM CST 2026
+Dec 11 00:27:03 fedora basalt[3399149]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=nvfp4 max-running=4 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+-- snap kv=nvfp4 loaded Fri Dec 11 12:27:31 AM CST 2026
+15150 MiB, 16311 MiB, 33.21 W, 45
+expert_slots: 6808
+Mem:           31838       20284        4761        2469        9730       11553
+RESULT label=kv-nvfp4 workload=count_struct wall=3.3s prompt_tok=61 cached=0 completion=1024 reasoning_tok=0 agg_tps=307.2 prompt_ms=180.2 pred_tps=383.7 windows=130 draft_acc=100% finish=length
+RESULT label=kv-nvfp4 workload=prose_essay wall=7.0s prompt_tok=74 cached=0 completion=1024 reasoning_tok=0 agg_tps=146.2 prompt_ms=177.2 pred_tps=150.1 windows=486 draft_acc=61% finish=length
+RESULT label=kv-nvfp4 workload=story_unstruct wall=7.8s prompt_tok=57 cached=0 completion=1024 reasoning_tok=0 agg_tps=130.8 prompt_ms=246.3 pred_tps=135.1 windows=581 draft_acc=59% finish=length
+RESULT label=kv-nvfp4 workload=code_unstruct wall=5.5s prompt_tok=84 cached=0 completion=1024 reasoning_tok=0 agg_tps=186.0 prompt_ms=220.2 pred_tps=194.0 windows=299 draft_acc=70% finish=length
+RESULT label=kv-nvfp4 workload=advice_unstruct wall=7.6s prompt_tok=82 cached=0 completion=1024 reasoning_tok=0 agg_tps=134.9 prompt_ms=238.5 pred_tps=139.4 windows=512 draft_acc=59% finish=length
+RESULT label=kv-nvfp4 workload=summarize_unstruct wall=3.5s prompt_tok=2091 cached=0 completion=443 reasoning_tok=0 agg_tps=126.3 prompt_ms=565.7 pred_tps=150.9 windows=187 draft_acc=60% finish=stop
+RESULT label=kv-nvfp4 workload=c4_count_struct wall=5.9s prompt_tok=61 cached=56 completion=1024 reasoning_tok=0 agg_tps=172.7 prompt_ms=18.3 pred_tps=173.3 windows=131 draft_acc=99% finish=length
+RESULT label=kv-nvfp4 workload=c4_code_unstruct wall=11.3s prompt_tok=84 cached=0 completion=1024 reasoning_tok=0 agg_tps=90.9 prompt_ms=199.4 pred_tps=94.8 windows=327 draft_acc=68% finish=length
+RESULT label=kv-nvfp4 workload=c4_prose_essay wall=14.8s prompt_tok=74 cached=69 completion=1024 reasoning_tok=0 agg_tps=69.2 prompt_ms=16.1 pred_tps=69.5 windows=521 draft_acc=62% finish=length
+RESULT label=kv-nvfp4 workload=c4_story_unstruct wall=15.4s prompt_tok=57 cached=0 completion=1024 reasoning_tok=0 agg_tps=66.4 prompt_ms=187.0 pred_tps=67.5 windows=564 draft_acc=59% finish=length
+RESULT label=kv-nvfp4 workload=c4_agg wall=15.4s completion=4096 agg_tps=265.5
+RESULT label=kv-nvfp4 workload=long16k wall=2.2s prompt_tok=12939 cached=0 completion=110 reasoning_tok=0 agg_tps=50.0 prompt_ms=1437.0 pred_tps=145.4 windows=42 draft_acc=72% finish=stop
+RESULT label=kv-nvfp4 workload=long32k wall=9.6s prompt_tok=25827 cached=0 completion=195 reasoning_tok=0 agg_tps=20.3 prompt_ms=7891.2 pred_tps=115.7 windows=71 draft_acc=70% finish=stop
+RESULT label=kv-nvfp4 workload=long64k wall=8.2s prompt_tok=51565 cached=0 completion=150 reasoning_tok=0 agg_tps=18.4 prompt_ms=6072.8 pred_tps=77.1 windows=53 draft_acc=71% finish=stop
+-- snap kv=nvfp4 after-workloads Fri Dec 11 12:28:41 AM CST 2026
+15126 MiB, 16311 MiB, 83.39 W, 59
+expert_slots: 6248
+Mem:           31838       19401         443        2465       14920       12437
+-- journal done lines kv=nvfp4 --
+Dec 11 00:27:35 fedora basalt[3399149]: [server] s1 done  pp=61/0c 0.2s  tg=1024 383.7t/s acc=100% dl=7.9  ttft=0.2s  end=length  hit=98.8%  pcie=0.0%
+Dec 11 00:27:42 fedora basalt[3399149]: [server] s2 done  pp=74/0c 0.2s  tg=1024 150.1t/s acc=61% dl=2.1  ttft=0.2s  end=length  hit=98.1%  pcie=0.0%
+Dec 11 00:27:49 fedora basalt[3399149]: [server] s3 done  pp=57/0c 0.2s  tg=1024 135.1t/s acc=59% dl=1.8  ttft=0.3s  end=length  hit=98.9%  pcie=0.0%
+Dec 11 00:27:55 fedora basalt[3399149]: [server] s4 done  pp=84/0c 0.2s  tg=1024 194.0t/s acc=70% dl=3.4  ttft=0.3s  end=length  hit=95.8%  pcie=0.0%
+Dec 11 00:28:02 fedora basalt[3399149]: [server] s1 done  pp=82/0c 0.2s  tg=1024 139.4t/s acc=59% dl=2.0  ttft=0.3s  end=length  hit=98.6%  pcie=0.0%
+Dec 11 00:28:06 fedora basalt[3399149]: [server] s2 done  pp=2091/0c 0.6s 3696t/s  tg=443 150.9t/s acc=60% dl=2.4  ttft=0.6s  end=stop  hit=98.5%  pcie=0.0%
+Dec 11 00:28:12 fedora basalt[3399149]: [server] s3 done  pp=61/56c 0.0s  tg=1024 173.3t/s acc=99% dl=7.8  ttft=0.1s  end=length  hit=93.4%  pcie=0.0%
+Dec 11 00:28:17 fedora basalt[3399149]: [server] s2 done  pp=84/0c 0.2s  tg=1024 94.8t/s acc=68% dl=3.1  ttft=0.6s  end=length  hit=94.4%  pcie=0.0%
+Dec 11 00:28:21 fedora basalt[3399149]: [server] s4 done  pp=74/69c 0.0s  tg=1024 69.5t/s acc=62% dl=2.0  ttft=0.6s  end=length  hit=95.2%  pcie=0.0%
+Dec 11 00:28:21 fedora basalt[3399149]: [server] s1 done  pp=57/0c 0.2s  tg=1024 67.5t/s acc=59% dl=1.8  ttft=0.6s  end=length  hit=95.3%  pcie=0.0%
+Dec 11 00:28:24 fedora basalt[3399149]: [server] s3 done  pp=12939/0c 1.4s 9004t/s  tg=110 145.4t/s acc=72% dl=2.6  ttft=1.5s  end=stop  hit=92.4%  pcie=0.0%
+Dec 11 00:28:33 fedora basalt[3399149]: [server] s2 done  pp=25827/0c 7.9s 3273t/s  tg=195 115.7t/s acc=70% dl=2.7  ttft=8.0s  end=stop  hit=98.0%  pcie=0.0%
+Dec 11 00:28:41 fedora basalt[3399149]: [server] s4 done  pp=51565/0c 6.1s 8491t/s  tg=150 77.1t/s acc=71% dl=2.8  ttft=6.2s  end=stop  hit=98.4%  pcie=0.0%
+===== ARM default-high kv=int8 Fri Dec 11 12:29:13 AM CST 2026
+RESULT label=kv-int8-HIGH workload=prose_essay_HIGHDEFAULT wall=7.3s prompt_tok=73 cached=0 completion=1024 reasoning_tok=512 agg_tps=140.6 prompt_ms=144.9 pred_tps=151.0 windows=439 draft_acc=66% finish=length
+RESULT label=kv-int8-HIGH workload=story_unstruct_HIGHDEFAULT wall=7.4s prompt_tok=56 cached=0 completion=1024 reasoning_tok=512 agg_tps=138.6 prompt_ms=235.3 pred_tps=141.2 windows=535 draft_acc=58% finish=length
+REALWORLD SWEEP COMPLETE Fri Dec 11 12:29:28 AM CST 2026
+RESTORED Fri Dec 11 12:29:29 AM CST 2026

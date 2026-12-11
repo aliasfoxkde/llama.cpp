@@ -1,0 +1,36 @@
+# /home/mkinney/.config/systemd/user/basalt-qwen4.service
+[Unit]
+Description=Basalt Qwen4-35B-A3B Turbo backend
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mkinney/.local/share/basalt/0.7.1/basalt-v0.7.1-linux-x64
+Environment=CUDA_VISIBLE_DEVICES=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/mkinney/.local/share/basalt/0.7.1/basalt-v0.7.1-linux-x64/bin/basalt serve --config /home/mkinney/.config/basalt/qwen4-v071-optimized.json
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=120
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
+
+# /usr/lib/systemd/user/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT
+# and a coredump to be generated.
+#
+# To undo this configuration change, create a mask file:
+#   sudo mkdir -p /etc/systemd/user/service.d
+#   sudo ln -sv /dev/null /etc/systemd/user/service.d/10-timeout-abort.conf
+
+[Service]
+TimeoutStopFailureMode=abort

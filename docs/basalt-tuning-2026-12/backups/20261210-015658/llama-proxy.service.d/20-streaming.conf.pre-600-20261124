@@ -1,0 +1,8 @@
+[Service]
+# The proxy does not manage the backend: llama-server.service owns the
+# GPU process and the proxy forwards to it.
+Environment=LLAMA_PROXY_MANAGE_BACKEND=0
+Environment=LLAMA_PROXY_UPSTREAM_TIMEOUT=180
+# The concurrency limit used to be set here to 4. It is 1 in
+# 40-turbo-128k-capacity.conf, which is the number of slots the backend
+# actually runs, so the stale value is gone.

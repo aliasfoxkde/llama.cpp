@@ -1,0 +1,76 @@
+PHASE A concurrency sweep spec=7 maxtok=1024
+--- spec=7 max-running=48 ready Thu Dec 10 02:12:15 AM CST 2026
+== spec=7 conc=1 Thu Dec 10 02:12:15 AM CST 2026
+c=1 round=0 wall=3.0s tokens=1024 agg_tps=340.0 per_req_tps=340 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=403.5 per_req_tps=404 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+level c=1 agg=403.5 peak=0 drops=0
+== spec=7 conc=2 Thu Dec 10 02:12:20 AM CST 2026
+c=2 round=0 wall=3.5s tokens=2048 agg_tps=591.4 per_req_tps=299 lat_min=3.4 lat_med=3.5 lat_max=3.5 finishes=['length', 'length']
+c=2 round=1 wall=3.5s tokens=2048 agg_tps=581.9 per_req_tps=292 lat_min=3.5 lat_med=3.5 lat_max=3.5 finishes=['length', 'length']
+level c=2 agg=581.9 peak=403.5 drops=0
+== spec=7 conc=3 Thu Dec 10 02:12:27 AM CST 2026
+c=3 round=0 wall=4.3s tokens=3072 agg_tps=713.6 per_req_tps=238 lat_min=4.3 lat_med=4.3 lat_max=4.3 finishes=['length', 'length', 'length']
+c=3 round=1 wall=4.6s tokens=3072 agg_tps=674.4 per_req_tps=228 lat_min=4.4 lat_med=4.5 lat_max=4.6 finishes=['length', 'length', 'length']
+level c=3 agg=674.4 peak=581.9 drops=0
+== spec=7 conc=4 Thu Dec 10 02:12:36 AM CST 2026
+c=4 round=0 wall=5.4s tokens=4096 agg_tps=757.0 per_req_tps=190 lat_min=5.4 lat_med=5.4 lat_max=5.4 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.5s tokens=4096 agg_tps=743.6 per_req_tps=188 lat_min=5.4 lat_med=5.5 lat_max=5.5 finishes=['length', 'length', 'length', 'length']
+level c=4 agg=743.6 peak=674.4 drops=0
+== spec=7 conc=6 Thu Dec 10 02:12:47 AM CST 2026
+c=6 round=0 wall=9.0s tokens=6144 agg_tps=685.2 per_req_tps=120 lat_min=7.7 lat_med=9.0 lat_max=9.0 finishes=['length', 'length', 'length', 'length', 'length', 'length']
+level c=6 agg=685.2 peak=743.6 drops=0
+== spec=7 conc=8 Thu Dec 10 02:12:56 AM CST 2026
+c=8 round=0 wall=11.4s tokens=8192 agg_tps=716.3 per_req_tps=91 lat_min=11.3 lat_med=11.3 lat_max=11.4 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+level c=8 agg=716.3 peak=743.6 drops=0
+== spec=7 conc=12 Thu Dec 10 02:13:08 AM CST 2026
+c=12 round=0 wall=19.6s tokens=12288 agg_tps=626.1 per_req_tps=55 lat_min=16.9 lat_med=18.2 lat_max=19.6 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+level c=12 agg=626.1 peak=743.6 drops=0
+== spec=7 conc=16 Thu Dec 10 02:13:28 AM CST 2026
+c=16 round=0 wall=27.2s tokens=16384 agg_tps=602.9 per_req_tps=38 lat_min=27.0 lat_med=27.1 lat_max=27.2 finishes=['length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length', 'length']
+level c=16 agg=602.9 peak=743.6 drops=1
+STOPPING sweep at c=16 (2 consecutive drops >10% below peak 743.6)
+PHASE B spec sweep c=1,4 maxtok=1024
+--- spec=2 max-running=8 ready Thu Dec 10 02:14:18 AM CST 2026
+== spec=2 conc=1 Thu Dec 10 02:14:18 AM CST 2026
+c=1 round=0 wall=4.3s tokens=1024 agg_tps=238.3 per_req_tps=238 lat_min=4.3 lat_med=4.3 lat_max=4.3 finishes=['length']
+c=1 round=1 wall=3.7s tokens=1024 agg_tps=273.7 per_req_tps=274 lat_min=3.7 lat_med=3.7 lat_max=3.7 finishes=['length']
+== spec=2 conc=4 Thu Dec 10 02:14:26 AM CST 2026
+c=4 round=0 wall=7.2s tokens=4096 agg_tps=570.0 per_req_tps=143 lat_min=7.1 lat_med=7.1 lat_max=7.2 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=7.1s tokens=4096 agg_tps=578.7 per_req_tps=145 lat_min=7.0 lat_med=7.1 lat_max=7.1 finishes=['length', 'length', 'length', 'length']
+--- spec=3 max-running=8 ready Thu Dec 10 02:15:04 AM CST 2026
+== spec=3 conc=1 Thu Dec 10 02:15:04 AM CST 2026
+c=1 round=0 wall=3.8s tokens=1024 agg_tps=271.9 per_req_tps=272 lat_min=3.8 lat_med=3.8 lat_max=3.8 finishes=['length']
+c=1 round=1 wall=3.3s tokens=1024 agg_tps=315.0 per_req_tps=315 lat_min=3.3 lat_med=3.3 lat_max=3.3 finishes=['length']
+== spec=3 conc=4 Thu Dec 10 02:15:11 AM CST 2026
+c=4 round=0 wall=6.8s tokens=4096 agg_tps=604.5 per_req_tps=153 lat_min=6.6 lat_med=6.7 lat_max=6.8 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.5s tokens=4096 agg_tps=628.6 per_req_tps=157 lat_min=6.5 lat_med=6.5 lat_max=6.5 finishes=['length', 'length', 'length', 'length']
+--- spec=4 max-running=8 ready Thu Dec 10 02:15:47 AM CST 2026
+== spec=4 conc=1 Thu Dec 10 02:15:47 AM CST 2026
+c=1 round=0 wall=3.4s tokens=1024 agg_tps=298.3 per_req_tps=298 lat_min=3.4 lat_med=3.4 lat_max=3.4 finishes=['length']
+c=1 round=1 wall=2.9s tokens=1024 agg_tps=352.8 per_req_tps=353 lat_min=2.9 lat_med=2.9 lat_max=2.9 finishes=['length']
+== spec=4 conc=4 Thu Dec 10 02:15:54 AM CST 2026
+c=4 round=0 wall=6.2s tokens=4096 agg_tps=660.2 per_req_tps=167 lat_min=6.1 lat_med=6.2 lat_max=6.2 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.1s tokens=4096 agg_tps=677.0 per_req_tps=170 lat_min=6.0 lat_med=6.0 lat_max=6.0 finishes=['length', 'length', 'length', 'length']
+--- spec=5 max-running=8 ready Thu Dec 10 02:16:29 AM CST 2026
+== spec=5 conc=1 Thu Dec 10 02:16:29 AM CST 2026
+c=1 round=0 wall=3.2s tokens=1024 agg_tps=324.4 per_req_tps=325 lat_min=3.2 lat_med=3.2 lat_max=3.2 finishes=['length']
+c=1 round=1 wall=2.7s tokens=1024 agg_tps=378.6 per_req_tps=379 lat_min=2.7 lat_med=2.7 lat_max=2.7 finishes=['length']
+== spec=5 conc=4 Thu Dec 10 02:16:35 AM CST 2026
+c=4 round=0 wall=5.8s tokens=4096 agg_tps=707.8 per_req_tps=178 lat_min=5.7 lat_med=5.8 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.9s tokens=4096 agg_tps=693.2 per_req_tps=174 lat_min=5.9 lat_med=5.9 lat_max=5.9 finishes=['length', 'length', 'length', 'length']
+--- spec=6 max-running=8 ready Thu Dec 10 02:17:10 AM CST 2026
+== spec=6 conc=1 Thu Dec 10 02:17:10 AM CST 2026
+c=1 round=0 wall=3.0s tokens=1024 agg_tps=344.0 per_req_tps=344 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=410.2 per_req_tps=410 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== spec=6 conc=4 Thu Dec 10 02:17:15 AM CST 2026
+c=4 round=0 wall=5.6s tokens=4096 agg_tps=729.1 per_req_tps=185 lat_min=5.5 lat_med=5.5 lat_max=5.6 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.5s tokens=4096 agg_tps=738.3 per_req_tps=185 lat_min=5.5 lat_med=5.5 lat_max=5.5 finishes=['length', 'length', 'length', 'length']
+--- spec=8 max-running=8 ready Thu Dec 10 02:17:50 AM CST 2026
+== spec=8 conc=1 Thu Dec 10 02:17:50 AM CST 2026
+c=1 round=0 wall=3.0s tokens=1024 agg_tps=341.2 per_req_tps=341 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+c=1 round=1 wall=2.5s tokens=1024 agg_tps=407.6 per_req_tps=408 lat_min=2.5 lat_med=2.5 lat_max=2.5 finishes=['length']
+== spec=8 conc=4 Thu Dec 10 02:17:55 AM CST 2026
+c=4 round=0 wall=5.6s tokens=4096 agg_tps=731.0 per_req_tps=185 lat_min=5.5 lat_med=5.5 lat_max=5.6 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=5.6s tokens=4096 agg_tps=734.3 per_req_tps=184 lat_min=5.5 lat_med=5.6 lat_max=5.6 finishes=['length', 'length', 'length', 'length']
+SWEEP COMPLETE Thu Dec 10 02:18:07 AM CST 2026
+RESTORED prod spec=7 max-running=1 Thu Dec 10 02:18:08 AM CST 2026

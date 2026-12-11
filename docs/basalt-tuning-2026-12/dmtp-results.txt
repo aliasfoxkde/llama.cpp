@@ -1,0 +1,133 @@
+DMTP sweep start Thu Dec 10 11:39:42 PM CST 2026 stamp=20261210-233942
+baseline documented (BENCH.md): dflash2 spec7 c1 warm 404, c4 warm 744; spec6 410/738; spec8 408/734
+proxy active+waiting=0 before first restart
+Dec 10 23:39:44 fedora basalt[3156682]: [server] Turbo  drafter=dflash2 reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dflash2 spec=7 BASELINE conc=1 Thu Dec 10 11:40:09 PM CST 2026
+c=1 round=0 wall=3.8s tokens=1024 agg_tps=272.8 per_req_tps=273 lat_min=3.8 lat_med=3.8 lat_max=3.8 finishes=['length']
+c=1 round=1 wall=2.6s tokens=1024 agg_tps=398.1 per_req_tps=398 lat_min=2.6 lat_med=2.6 lat_max=2.6 finishes=['length']
+== dflash2 spec=7 BASELINE conc=4 Thu Dec 10 11:40:16 PM CST 2026
+c=4 round=0 wall=4.7s tokens=4096 agg_tps=867.7 per_req_tps=217 lat_min=4.7 lat_med=4.7 lat_max=4.7 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=4.5s tokens=4096 agg_tps=908.5 per_req_tps=228 lat_min=4.5 lat_med=4.5 lat_max=4.5 finishes=['length', 'length', 'length', 'length']
+Dec 10 23:40:28 fedora basalt[3164477]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=5 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=5 conc=1 Thu Dec 10 11:40:59 PM CST 2026
+c=1 round=0 wall=4.0s tokens=1024 agg_tps=257.1 per_req_tps=257 lat_min=4.0 lat_med=4.0 lat_max=4.0 finishes=['length']
+c=1 round=1 wall=2.9s tokens=1024 agg_tps=355.1 per_req_tps=355 lat_min=2.9 lat_med=2.9 lat_max=2.9 finishes=['length']
+== dmtp spec=5 conc=4 Thu Dec 10 11:41:06 PM CST 2026
+c=4 round=0 wall=6.3s tokens=4096 agg_tps=652.6 per_req_tps=167 lat_min=6.1 lat_med=6.2 lat_max=6.3 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=7.0s tokens=4096 agg_tps=588.5 per_req_tps=148 lat_min=6.9 lat_med=7.0 lat_max=7.0 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=5 (last done lines) --
+Dec 10 23:41:12 fedora basalt[3164477]: [server] s6 done  pp=61/0c 0.2s  tg=1024 192.4t/s acc=98% dl=6.8  ttft=0.9s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:41:12 fedora basalt[3164477]: [server] s5 done  pp=61/0c 0.2s  tg=1024 180.4t/s acc=97% dl=6.6  ttft=0.9s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:41:19 fedora basalt[3164477]: [server] s1 done  pp=65/0c 0.3s  tg=1024 170.5t/s acc=100% dl=6.9  ttft=0.9s  end=length  hit=99.6%  pcie=0.0%  ssd=0.0%
+Dec 10 23:41:19 fedora basalt[3164477]: [server] s8 done  pp=65/0c 0.4s  tg=1024 162.0t/s acc=100% dl=6.9  ttft=1.2s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:41:19 fedora basalt[3164477]: [server] s2 done  pp=65/0c 0.3s  tg=1024 177.0t/s acc=98% dl=6.8  ttft=1.2s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:41:19 fedora basalt[3164477]: [server] s7 done  pp=65/60c 0.1s  tg=1024 149.9t/s acc=99% dl=6.7  ttft=0.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:41:21 fedora basalt[3171194]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=6 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=6 conc=1 Thu Dec 10 11:41:49 PM CST 2026
+c=1 round=0 wall=4.9s tokens=1024 agg_tps=210.5 per_req_tps=211 lat_min=4.9 lat_med=4.9 lat_max=4.9 finishes=['length']
+c=1 round=1 wall=3.0s tokens=1024 agg_tps=336.5 per_req_tps=337 lat_min=3.0 lat_med=3.0 lat_max=3.0 finishes=['length']
+== dmtp spec=6 conc=4 Thu Dec 10 11:41:57 PM CST 2026
+c=4 round=0 wall=6.1s tokens=4096 agg_tps=672.7 per_req_tps=173 lat_min=5.9 lat_med=5.9 lat_max=6.1 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.4s tokens=4096 agg_tps=639.6 per_req_tps=161 lat_min=6.3 lat_med=6.4 lat_max=6.4 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=6 (last done lines) --
+Dec 10 23:42:02 fedora basalt[3171194]: [server] s4 done  pp=61/0c 0.3s  tg=1024 189.8t/s acc=100% dl=7.9  ttft=1.1s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:42:03 fedora basalt[3171194]: [server] s3 done  pp=59/54c 0.1s  tg=1024 172.7t/s acc=92% dl=7.1  ttft=0.2s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:42:09 fedora basalt[3171194]: [server] s8 done  pp=65/0c 0.3s  tg=1024 176.3t/s acc=99% dl=7.8  ttft=1.0s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:42:09 fedora basalt[3171194]: [server] s1 done  pp=65/0c 0.3s  tg=1024 182.1t/s acc=98% dl=7.7  ttft=0.7s  end=length  hit=99.5%  pcie=0.0%  ssd=0.0%
+Dec 10 23:42:09 fedora basalt[3171194]: [server] s2 done  pp=65/0c 0.2s  tg=1024 189.1t/s acc=97% dl=7.6  ttft=1.0s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:42:09 fedora basalt[3171194]: [server] s7 done  pp=65/60c 0.1s  tg=1024 163.1t/s acc=99% dl=7.6  ttft=1.0s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:42:12 fedora basalt[3173192]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=7 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=7 conc=1 Thu Dec 10 11:42:41 PM CST 2026
+c=1 round=0 wall=4.2s tokens=1024 agg_tps=245.8 per_req_tps=246 lat_min=4.2 lat_med=4.2 lat_max=4.2 finishes=['length']
+c=1 round=1 wall=2.8s tokens=1024 agg_tps=363.4 per_req_tps=363 lat_min=2.8 lat_med=2.8 lat_max=2.8 finishes=['length']
+== dmtp spec=7 conc=4 Thu Dec 10 11:42:48 PM CST 2026
+c=4 round=0 wall=6.1s tokens=4096 agg_tps=669.6 per_req_tps=174 lat_min=5.8 lat_med=5.8 lat_max=6.1 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.5s tokens=4096 agg_tps=631.4 per_req_tps=159 lat_min=6.4 lat_med=6.4 lat_max=6.5 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=7 (last done lines) --
+Dec 10 23:42:54 fedora basalt[3173192]: [server] s6 done  pp=61/0c 0.2s  tg=1024 208.8t/s acc=100% dl=7.9  ttft=0.9s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:42:54 fedora basalt[3173192]: [server] s4 done  pp=59/54c 0.1s  tg=1024 179.8t/s acc=92% dl=7.2  ttft=0.9s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:43:01 fedora basalt[3173192]: [server] s2 done  pp=65/0c 0.3s  tg=1024 194.5t/s acc=99% dl=7.7  ttft=1.2s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:43:01 fedora basalt[3173192]: [server] s7 done  pp=65/0c 0.5s  tg=1024 171.9t/s acc=99% dl=7.7  ttft=1.2s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:43:01 fedora basalt[3173192]: [server] s1 done  pp=65/0c 0.3s  tg=1024 185.5t/s acc=98% dl=7.7  ttft=0.9s  end=length  hit=99.5%  pcie=0.0%  ssd=0.0%
+Dec 10 23:43:01 fedora basalt[3173192]: [server] s8 done  pp=65/60c 0.1s  tg=1024 173.0t/s acc=99% dl=7.6  ttft=1.2s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:43:03 fedora basalt[3177119]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=8 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=8 conc=1 Thu Dec 10 11:43:31 PM CST 2026
+c=1 round=0 wall=4.0s tokens=1024 agg_tps=253.8 per_req_tps=254 lat_min=4.0 lat_med=4.0 lat_max=4.0 finishes=['length']
+c=1 round=1 wall=2.8s tokens=1024 agg_tps=367.4 per_req_tps=367 lat_min=2.8 lat_med=2.8 lat_max=2.8 finishes=['length']
+== dmtp spec=8 conc=4 Thu Dec 10 11:43:37 PM CST 2026
+c=4 round=0 wall=5.9s tokens=4096 agg_tps=694.3 per_req_tps=181 lat_min=5.5 lat_med=5.6 lat_max=5.9 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=8.8s tokens=4096 agg_tps=465.2 per_req_tps=117 lat_min=8.8 lat_med=8.8 lat_max=8.8 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=8 (last done lines) --
+Dec 10 23:43:43 fedora basalt[3177119]: [server] s4 done  pp=61/0c 0.2s  tg=1024 202.6t/s acc=100% dl=7.9  ttft=0.9s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:43:43 fedora basalt[3177119]: [server] s5 done  pp=59/54c 0.1s  tg=1024 194.4t/s acc=92% dl=7.1  ttft=0.9s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:43:52 fedora basalt[3177119]: [server] s1 done  pp=65/0c 0.3s  tg=1024 146.6t/s acc=99% dl=7.7  ttft=1.8s  end=length  hit=99.6%  pcie=0.0%  ssd=0.0%
+Dec 10 23:43:52 fedora basalt[3177119]: [server] s2 done  pp=65/0c 0.3s  tg=1024 152.7t/s acc=99% dl=7.7  ttft=2.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:43:52 fedora basalt[3177119]: [server] s7 done  pp=65/60c 0.2s  tg=1024 118.7t/s acc=98% dl=7.5  ttft=0.2s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:43:52 fedora basalt[3177119]: [server] s8 done  pp=65/0c 1.1s  tg=1024 140.0t/s acc=98% dl=7.6  ttft=2.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:43:55 fedora basalt[3185786]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=9 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=9 conc=1 Thu Dec 10 11:44:20 PM CST 2026
+c=1 round=0 wall=3.8s tokens=1024 agg_tps=271.5 per_req_tps=272 lat_min=3.8 lat_med=3.8 lat_max=3.8 finishes=['length']
+c=1 round=1 wall=2.7s tokens=1024 agg_tps=372.6 per_req_tps=373 lat_min=2.7 lat_med=2.7 lat_max=2.7 finishes=['length']
+== dmtp spec=9 conc=4 Thu Dec 10 11:44:26 PM CST 2026
+c=4 round=0 wall=5.9s tokens=4096 agg_tps=696.7 per_req_tps=182 lat_min=5.5 lat_med=5.6 lat_max=5.9 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.3s tokens=4096 agg_tps=649.1 per_req_tps=164 lat_min=6.2 lat_med=6.2 lat_max=6.3 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=9 (last done lines) --
+Dec 10 23:44:32 fedora basalt[3185786]: [server] s6 done  pp=61/0c 0.2s  tg=1024 213.7t/s acc=100% dl=7.9  ttft=0.8s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:44:32 fedora basalt[3185786]: [server] s5 done  pp=59/54c 0.1s  tg=1024 193.1t/s acc=92% dl=7.1  ttft=0.8s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:44:38 fedora basalt[3185786]: [server] s2 done  pp=65/0c 0.3s  tg=1024 198.9t/s acc=99% dl=7.8  ttft=1.1s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:44:38 fedora basalt[3185786]: [server] s8 done  pp=65/0c 0.4s  tg=1024 178.7t/s acc=99% dl=7.8  ttft=1.1s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:44:39 fedora basalt[3185786]: [server] s1 done  pp=65/0c 0.3s  tg=1024 188.4t/s acc=99% dl=7.7  ttft=0.8s  end=length  hit=99.5%  pcie=0.0%  ssd=0.0%
+Dec 10 23:44:39 fedora basalt[3185786]: [server] s7 done  pp=65/60c 0.1s  tg=1024 165.1t/s acc=97% dl=7.5  ttft=1.1s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:44:41 fedora basalt[3190002]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=10 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=10 conc=1 Thu Dec 10 11:45:08 PM CST 2026
+c=1 round=0 wall=4.0s tokens=1024 agg_tps=259.1 per_req_tps=259 lat_min=4.0 lat_med=4.0 lat_max=4.0 finishes=['length']
+c=1 round=1 wall=2.8s tokens=1024 agg_tps=364.9 per_req_tps=365 lat_min=2.8 lat_med=2.8 lat_max=2.8 finishes=['length']
+== dmtp spec=10 conc=4 Thu Dec 10 11:45:15 PM CST 2026
+c=4 round=0 wall=5.9s tokens=4096 agg_tps=692.4 per_req_tps=180 lat_min=5.6 lat_med=5.6 lat_max=5.9 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.8s tokens=4096 agg_tps=606.1 per_req_tps=153 lat_min=6.7 lat_med=6.7 lat_max=6.8 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=10 (last done lines) --
+Dec 10 23:45:21 fedora basalt[3190002]: [server] s4 done  pp=61/0c 0.2s  tg=1024 200.5t/s acc=100% dl=7.9  ttft=0.8s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:45:21 fedora basalt[3190002]: [server] s6 done  pp=59/54c 0.1s  tg=1024 200.3t/s acc=92% dl=7.1  ttft=0.8s  end=length  hit=99.4%  pcie=0.0%
+Dec 10 23:45:28 fedora basalt[3190002]: [server] s2 done  pp=65/0c 0.3s  tg=1024 188.6t/s acc=99% dl=7.8  ttft=1.3s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:45:28 fedora basalt[3190002]: [server] s8 done  pp=65/0c 0.3s  tg=1024 164.9t/s acc=99% dl=7.8  ttft=1.3s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:45:28 fedora basalt[3190002]: [server] s1 done  pp=65/0c 0.4s  tg=1024 177.5t/s acc=98% dl=7.6  ttft=1.0s  end=length  hit=99.5%  pcie=0.0%  ssd=0.0%
+Dec 10 23:45:28 fedora basalt[3190002]: [server] s7 done  pp=65/60c 0.1s  tg=1024 154.3t/s acc=98% dl=7.6  ttft=1.3s  end=length  hit=99.5%  pcie=0.0%
+Dec 10 23:45:32 fedora basalt[3196540]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=11 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=11 conc=1 Thu Dec 10 11:45:57 PM CST 2026
+c=1 round=0 wall=3.9s tokens=1024 agg_tps=265.8 per_req_tps=266 lat_min=3.9 lat_med=3.9 lat_max=3.9 finishes=['length']
+c=1 round=1 wall=2.8s tokens=1024 agg_tps=359.5 per_req_tps=360 lat_min=2.8 lat_med=2.8 lat_max=2.8 finishes=['length']
+== dmtp spec=11 conc=4 Thu Dec 10 11:46:03 PM CST 2026
+c=4 round=0 wall=6.0s tokens=4096 agg_tps=688.1 per_req_tps=177 lat_min=5.7 lat_med=5.7 lat_max=6.0 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.2s tokens=4096 agg_tps=657.1 per_req_tps=165 lat_min=6.2 lat_med=6.2 lat_max=6.2 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=11 (last done lines) --
+Dec 10 23:46:09 fedora basalt[3196540]: [server] s4 done  pp=61/0c 0.3s  tg=1024 194.9t/s acc=100% dl=7.9  ttft=1.0s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:46:09 fedora basalt[3196540]: [server] s3 done  pp=59/54c 0.1s  tg=1024 175.7t/s acc=92% dl=7.1  ttft=0.1s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:46:16 fedora basalt[3196540]: [server] s2 done  pp=65/0c 0.3s  tg=1024 200.3t/s acc=99% dl=7.8  ttft=1.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:46:16 fedora basalt[3196540]: [server] s1 done  pp=65/0c 0.2s  tg=1024 190.6t/s acc=99% dl=7.8  ttft=0.8s  end=length  hit=99.6%  pcie=0.0%  ssd=0.0%
+Dec 10 23:46:16 fedora basalt[3196540]: [server] s8 done  pp=65/0c 0.4s  tg=1024 180.6t/s acc=99% dl=7.7  ttft=1.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:46:16 fedora basalt[3196540]: [server] s7 done  pp=65/60c 0.2s  tg=1024 168.9t/s acc=99% dl=7.6  ttft=1.1s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:46:18 fedora basalt[3202372]: [server] Turbo  drafter=dmtp reserve=700MiB ple-io=direct resident-budget=9.5GiB checkpoint-pool=512MiB ram-reserve=2048MiB ctx=131072 kv=int8 max-running=8 spec=12 temp=0.3 top_p=0.95 top_k=64 min_p=0.01 seed=42 vision=gpu0
+active
+== dmtp spec=12 conc=1 Thu Dec 10 11:46:51 PM CST 2026
+c=1 round=0 wall=4.0s tokens=1024 agg_tps=257.2 per_req_tps=257 lat_min=4.0 lat_med=4.0 lat_max=4.0 finishes=['length']
+c=1 round=1 wall=2.7s tokens=1024 agg_tps=376.9 per_req_tps=377 lat_min=2.7 lat_med=2.7 lat_max=2.7 finishes=['length']
+== dmtp spec=12 conc=4 Thu Dec 10 11:46:58 PM CST 2026
+c=4 round=0 wall=5.8s tokens=4096 agg_tps=712.2 per_req_tps=183 lat_min=5.5 lat_med=5.5 lat_max=5.8 finishes=['length', 'length', 'length', 'length']
+c=4 round=1 wall=6.2s tokens=4096 agg_tps=660.2 per_req_tps=166 lat_min=6.1 lat_med=6.1 lat_max=6.2 finishes=['length', 'length', 'length', 'length']
+-- acceptance sample spec=12 (last done lines) --
+Dec 10 23:47:04 fedora basalt[3202372]: [server] s4 done  pp=61/0c 0.2s  tg=1024 198.0t/s acc=100% dl=7.9  ttft=0.8s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:47:04 fedora basalt[3202372]: [server] s3 done  pp=59/54c 0.1s  tg=1024 181.9t/s acc=92% dl=7.1  ttft=0.1s  end=length  hit=99.3%  pcie=0.0%
+Dec 10 23:47:10 fedora basalt[3202372]: [server] s8 done  pp=65/0c 0.4s  tg=1024 180.8t/s acc=99% dl=7.7  ttft=1.0s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:47:10 fedora basalt[3202372]: [server] s1 done  pp=65/0c 0.3s  tg=1024 190.0t/s acc=98% dl=7.7  ttft=0.8s  end=length  hit=99.6%  pcie=0.0%  ssd=0.0%
+Dec 10 23:47:10 fedora basalt[3202372]: [server] s2 done  pp=65/0c 0.2s  tg=1024 199.1t/s acc=99% dl=7.7  ttft=1.0s  end=length  hit=99.6%  pcie=0.0%
+Dec 10 23:47:10 fedora basalt[3202372]: [server] s7 done  pp=65/60c 0.1s  tg=1024 168.3t/s acc=98% dl=7.5  ttft=1.0s  end=length  hit=99.6%  pcie=0.0%
+DMTP SWEEP COMPLETE Thu Dec 10 11:47:10 PM CST 2026
+RESTORED prod Thu Dec 10 11:47:11 PM CST 2026

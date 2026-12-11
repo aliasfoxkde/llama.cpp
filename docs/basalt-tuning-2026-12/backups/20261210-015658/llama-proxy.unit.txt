@@ -1,0 +1,131 @@
+# /home/mkinney/.config/systemd/user/llama-proxy.service
+[Unit]
+Description=llama-proxy (model switching + API proxy)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mkinney
+ExecStart=/usr/bin/python3 /home/mkinney/.local/bin/llama-proxy
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
+
+# /usr/lib/systemd/user/service.d/10-timeout-abort.conf
+# This file is part of the systemd package.
+# See https://fedoraproject.org/wiki/Changes/Shorter_Shutdown_Timer.
+#
+# To facilitate debugging when a service fails to stop cleanly,
+# TimeoutStopFailureMode=abort is set to "crash" services that fail to stop in
+# the time allotted. This will cause the service to be terminated with SIGABRT
+# and a coredump to be generated.
+#
+# To undo this configuration change, create a mask file:
+#   sudo mkdir -p /etc/systemd/user/service.d
+#   sudo ln -sv /dev/null /etc/systemd/user/service.d/10-timeout-abort.conf
+
+[Service]
+TimeoutStopFailureMode=abort
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/20-streaming.conf
+[Service]
+# The proxy does not manage the backend: llama-server.service owns the
+# GPU process and the proxy forwards to it.
+Environment=LLAMA_PROXY_MANAGE_BACKEND=0
+# 2026-11-24: was 180 s. A long-context turn needs the upstream timeout to
+# cover queue wait + prefill + generation: a 48K-token prompt prefills in
+# ~15 s at ~3,100 tok/s, but the backend is one slot, so a queued request
+# can wait behind another turn before it even starts. 180 s cancelled the
+# request mid-flight (the backend logged client_gone) and the client saw
+# "no tokens". 600 s leaves headroom for the 131,072-token window.
+Environment=LLAMA_PROXY_UPSTREAM_TIMEOUT=600
+# The concurrency limit used to be set here to 4. It is 1 in
+# 40-turbo-128k-capacity.conf, which is the number of slots the backend
+# actually runs, so the stale value is gone.
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/30-turbo-capacity.conf
+[Unit]
+Description=llama-proxy capacity and measurement source for the Turbo endpoint
+
+[Service]
+# The backend runs ONE slot with a 262,144-token aggregate context
+# (llama-server.service.d/zzz-turbo-q35-requant.conf). This file used to
+# claim eight slots and admit eight concurrent inferences, which is eight
+# times what one slot can serve; the admission limit of 1 lives in
+# 40-turbo-128k-capacity.conf.
+#
+# Throughput claims come from a measurement file, never from a string in the
+# proxy source. It is written by the benchmark harness and reviewed alongside
+# the config it describes.
+Environment=LLAMA_PROXY_MEASURED_TPS_FILE=/home/mkinney/.local/share/llama-proxy/measured-throughput.json
+
+# The backend's own output (including the speculative-decoding acceptance
+# stats) goes here instead of /dev/null.
+Environment=LLAMA_PROXY_BACKEND_LOG=/home/mkinney/.cache/llama-proxy/backend.log
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/40-turbo-128k-capacity.conf
+[Service]
+Environment=LLAMA_PROXY_MAX_CONCURRENT_INFERENCES=1
+Environment=LLAMA_CONTEXT_SLOTS=1
+Environment=CURRENT_MODEL=Turbo
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/70-large-prompt-output-aligned.conf
+[Service]
+# The live upstream llama-server on 8080 runs with `--predict 2048`: that is
+# the bound the proxy must not exceed when it caps a large uncapped request.
+# The 60-large-prompt-output.conf override of 16384 sat above that bound, so
+# every large uncapped request generated 16384 tokens and held the single
+# slot for ~200s -- longer than the queue wait -- so nothing queued was ever
+# served and every waiter was refused with 503 queue_timeout/queue_full.
+Environment=LLAMA_PROXY_LARGE_PROMPT_MAX_TOKENS=2048
+# The queue holds the overflow instead of refusing it at the door, and it
+# holds 16 requests rather than 64: a waiter that cannot be served inside
+# its wait is refused anyway, so a deeper queue only adds waiters that are
+# going to time out. The admission histogram on the proxy's /status counts
+# every outcome, so the refusals are visible instead of silent.
+Environment=LLAMA_PROXY_MAX_QUEUED_INFERENCES=16
+# A waiter must be able to outlive the service time it is queued behind.
+# Prompt processing dominates the service time (measured at 99.7 % of it),
+# so the wait is sized for a large prefill plus its generation. Admission is
+# shortest-job-first with linear aging, so a long prompt cannot starve the
+# short requests queued behind it.
+Environment=LLAMA_PROXY_QUEUE_WAIT_SECONDS=180
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/80-output-ceiling.conf
+[Service]
+# 2026-11-23: the output ceiling is on for this deployment.
+#
+# The backend runs one slot with --predict 2048. A client that states
+# max_tokens=16384 overrides that default, and the generation then holds
+# the single slot for about 190 s -- longer than the queue wait -- so the
+# waiter behind it is refused with a timeout.
+#
+# Measured over the 24 h to 18:32 on 2026-11-23 (3312 completed tasks),
+# generated tokens per task were p50 111, p75 203, p90 416, p95 733,
+# p99 2156, p99.5 4036, max 14059: 1.06 % of the tasks generate more than
+# 2048 tokens. Those are the requests the ceiling truncates, and they are
+# truncated at the same bound the backend itself applies to a request that
+# states no output limit.
+Environment=LLAMA_PROXY_OUTPUT_CAP_CEILING=2048
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/90-basalt-qwen4-backend.conf
+[Unit]
+Wants=
+Wants=basalt-qwen4.service
+After=
+After=network.target basalt-qwen4.service
+
+[Service]
+Environment=LLAMA_HOST=127.0.0.1
+Environment=LLAMA_PORT=8080
+Environment=LLAMA_CONTEXT_SLOTS=8
+Environment=LLAMA_PROXY_MAX_CONCURRENT_INFERENCES=8
+
+# /home/mkinney/.config/systemd/user/llama-proxy.service.d/90-qwen4-backend.conf
+[Unit]
+Wants=basalt-qwen4.service
+After=basalt-qwen4.service
