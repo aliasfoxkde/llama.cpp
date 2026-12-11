@@ -1,0 +1,21 @@
+enabledProviders:
+  - amortyx
+modelRoles:
+  default: amortyx/amortyx-agent:low
+  smol: amortyx/amortyx-agent:off
+  slow: amortyx/amortyx-agent:medium
+  plan: amortyx/amortyx-agent:medium
+  vision: amortyx/amortyx-agent:off
+  designer: amortyx/amortyx-agent:low
+  commit: amortyx/amortyx-agent:off
+  tiny: amortyx/amortyx-agent:off
+  task: amortyx/amortyx-agent:low
+  advisor: amortyx/amortyx-agent:low
+retry:
+  modelFallback: false
+  fallbackChains: {}
+title:
+  generator: tiny
+advisor:
+  enabled: false
+defaultThinkingLevel: low

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# omp (oh-my-pi) through the Amortyx fleet router (workstation :18795,
+# claude-live unit), which load-balances local-first to Fedora Basalt Turbo
+# via llama-proxy :8082. The router credential comes from the same private
+# env file claude-amortyx uses; omp's models.yml apiKey does not expand
+# $VAR, so the wrapper renders it (0600) at launch.
+set -euo pipefail
+ENV_FILE="${AMORTYX_ENV_FILE:-$HOME/.config/amortyx/claude-amortyx.env}"
+if [ ! -r "$ENV_FILE" ]; then
+    echo "omp-amortyx: env file $ENV_FILE is missing or unreadable." >&2
+    exit 1
+fi
+set -a
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+set +a
+export OPENAI_API_KEY="${ANTHROPIC_AUTH_TOKEN:-}"
+PROFILE_DIR="$HOME/.omp/profiles/amortyx/agent"
+mkdir -p "$PROFILE_DIR"
+python3 - "$PROFILE_DIR/models.yml" <<'PYEOF'
+import json, os, sys
+token = os.environ.get("ANTHROPIC_AUTH_TOKEN", "")
+if not token:
+    raise SystemExit("omp-amortyx: ANTHROPIC_AUTH_TOKEN missing from env file")
+content = f"""providers:
+  amortyx:
+    baseUrl: http://127.0.0.1:18795/v1
+    api: anthropic-messages
+    apiKey: {json.dumps(token)}
+    models:
+      - id: amortyx-agent
+        name: Amortyx Router Chat (local Turbo first)
+        contextWindow: 131072
+        maxTokens: 16384
+        supportsTools: true
+        reasoning: true
+"""
+path = sys.argv[1]
+fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, "w") as f:
+    f.write(content)
+PYEOF
+exec /home/mkinney/.local/bin/omp --profile amortyx "$@"

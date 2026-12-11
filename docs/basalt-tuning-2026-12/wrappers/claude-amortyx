@@ -1,0 +1,412 @@
+#!/usr/bin/env bash
+# Claude Code forced through the Amortyx router.
+# The router credential is loaded from the user's private env file; no direct
+# provider fallback is allowed when the router is unreachable.
+set -euo pipefail
+
+ENV_FILE="${AMORTYX_ENV_FILE:-$HOME/.config/amortyx/claude-amortyx.env}"
+if [ ! -r "$ENV_FILE" ]; then
+    echo "claude-amortyx: env file $ENV_FILE is missing or unreadable." >&2
+    exit 1
+fi
+# The private env file intentionally overrides ambient Anthropic settings.
+set -a
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+set +a
+case "${AMORTYX_QUALIFICATION_MODE:-0}" in
+    0|1) ;;
+    *) echo "claude-amortyx: AMORTYX_QUALIFICATION_MODE must be 0 or 1." >&2; exit 1 ;;
+esac
+# The Amortyx router authenticates this client with Bearer, not x-api-key.
+unset ANTHROPIC_API_KEY || true
+
+# Keep both Claude Code model lanes on the configured model. The router owns
+# provider admission; the launcher validates its live route and context contract.
+DEFAULT_MODEL="${AMORTYX_MODEL:-amortyx-agent}"
+DEFAULT_FAST_MODEL="${AMORTYX_SMALL_FAST_MODEL:-amortyx-agent}"
+export ANTHROPIC_MODEL="$DEFAULT_MODEL"
+export ANTHROPIC_SMALL_FAST_MODEL="$DEFAULT_FAST_MODEL"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="$DEFAULT_MODEL"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="$DEFAULT_MODEL"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="$DEFAULT_FAST_MODEL"
+# Claude Code validates --model against its built-in catalog unless a gateway
+# model is declared as a custom model option. Amortyx owns the actual provider
+# choice and exposes this neutral ID through its Anthropic-compatible API.
+export ANTHROPIC_CUSTOM_MODEL_OPTION="$DEFAULT_MODEL"
+export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME="Amortyx dynamic route"
+export ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION="Amortyx selects eligible routes for each request"
+
+selected_model="$DEFAULT_MODEL"
+argv=("$@")
+for ((i = 0; i < ${#argv[@]}; i++)); do
+    case "${argv[i]}" in
+        --model=*) selected_model="${argv[i]#--model=}" ;;
+        --model)
+            if ((i + 1 < ${#argv[@]})); then
+                selected_model="${argv[i + 1]}"
+            fi
+            ;;
+    esac
+done
+# Keep Claude Code's custom model-picker entry aligned with the effective
+# `--model`; otherwise an explicit gateway ID is used for routing checks and
+# the request but the client only knows the launcher's default model ID.
+export ANTHROPIC_CUSTOM_MODEL_OPTION="$selected_model"
+
+BASE="${AMORTYX_ROUTER_URL:-${ANTHROPIC_BASE_URL:-http://192.168.0.202:8787}}"
+if ! health_json=$(curl -sfm 3 "$BASE/health"); then
+    echo "claude-amortyx: Amortyx router at $BASE is unreachable — refusing to start (no direct-provider fallback)." >&2
+    exit 1
+fi
+router_version=$(printf '%s' "$health_json" | sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+[ -n "$router_version" ] || router_version="?"
+if [ "${AMORTYX_ROUTING_DIAGNOSTICS:-0}" = "1" ]; then
+    echo "amortyx: router v${router_version} at $BASE" >&2
+fi
+
+if ! route_report=$(AMORTYX_ROUTER_URL="$BASE" AMORTYX_QUALIFICATION_MODE="${AMORTYX_QUALIFICATION_MODE:-0}" python3 - "$selected_model" "$DEFAULT_FAST_MODEL" <<'PYROUTE'
+import ipaddress, json, os, sys, urllib.parse, urllib.request
+base = os.environ["AMORTYX_ROUTER_URL"].rstrip("/")
+models = (sys.argv[1], sys.argv[2])
+show_routing_diagnostics = os.environ.get("AMORTYX_ROUTING_DIAGNOSTICS") == "1"
+qualification_requested = os.environ.get("AMORTYX_QUALIFICATION_MODE") == "1"
+if qualification_requested:
+    hostname = urllib.parse.urlsplit(base).hostname or ""
+    try:
+        loopback = ipaddress.ip_address(hostname).is_loopback
+    except ValueError:
+        loopback = hostname.lower() == "localhost"  # aegis:ignore:ssrf-localhost -- the loopback check is the guard, not a request target
+    if not loopback:
+        print("claude-amortyx: candidate qualification requires a loopback router URL", file=sys.stderr)
+        raise SystemExit(1)
+try:
+    requested_window = int(os.environ.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW", "200000"))
+except ValueError:
+    print("claude-amortyx: CLAUDE_CODE_AUTO_COMPACT_WINDOW must be a positive integer", file=sys.stderr)
+    raise SystemExit(1)
+if requested_window <= 0:
+    print("claude-amortyx: CLAUDE_CODE_AUTO_COMPACT_WINDOW must be a positive integer", file=sys.stderr)
+    raise SystemExit(1)
+req = urllib.request.Request(base + "/api/v1/routing/table")
+tok = os.environ.get("ANTHROPIC_AUTH_TOKEN", "")
+if tok:
+    req.add_header("Authorization", "Bearer " + tok)
+try:
+    with urllib.request.urlopen(req, timeout=3) as r:
+        table = json.load(r)
+except Exception as exc:
+    print(f"claude-amortyx: routing table unavailable ({exc}) — refusing to start", file=sys.stderr)
+    raise SystemExit(1)
+qualification = table.get("qualification_mode")
+if not isinstance(qualification, dict):
+    print(f"claude-amortyx: router at {base} does not publish qualification-mode state — refusing to start", file=sys.stderr)
+    raise SystemExit(1)
+candidate_only = qualification.get("status") == "candidate_only"
+if qualification_requested != candidate_only:
+    if candidate_only:
+        print("claude-amortyx: router is isolated for candidate qualification; set AMORTYX_QUALIFICATION_MODE=1 explicitly to use it", file=sys.stderr)
+    else:
+        print("claude-amortyx: explicit candidate qualification was requested, but the router is not in candidate-only mode", file=sys.stderr)
+    raise SystemExit(1)
+if not candidate_only and qualification.get("status") != "disabled":
+    print("claude-amortyx: router qualification mode is unavailable or unrecognized — refusing to start", file=sys.stderr)
+    raise SystemExit(1)
+routes = table.get("routes", [])
+model_windows = []
+model_contexts = []
+for model in dict.fromkeys(models):
+    hit = next((route for route in routes if route.get("model") == model), None)
+    if hit is None:
+        print(f"claude-amortyx: model {model!r} has no explicit router mapping — refusing to start", file=sys.stderr)
+        raise SystemExit(1)
+    qualifications = hit.get("qualified_candidates")
+    if not isinstance(qualifications, dict):
+        print(f"claude-amortyx: model {model!r} has no task-qualification data — refusing to start", file=sys.stderr)
+        raise SystemExit(1)
+    code_routes = qualifications.get("code_change_with_tools")
+    if not candidate_only and (
+        not isinstance(code_routes, list)
+        or any(not isinstance(name, str) or not name.strip() for name in code_routes)
+        or not code_routes
+    ):
+        print(f"claude-amortyx: model {model!r} has no evidence-backed code-change route with tool use — refusing to start", file=sys.stderr)
+        raise SystemExit(1)
+    # The routing table reports registered adapters and task qualifications.
+    # It does not predict which provider will handle a future request; dispatch
+    # remains request-specific inside the router.
+    registered_candidates = hit.get("registered_candidates")
+    candidate_count = hit.get("registered_candidate_count")
+    if (
+        not isinstance(registered_candidates, list)
+        or any(not isinstance(name, str) or not name.strip() for name in registered_candidates)
+        or not isinstance(candidate_count, int)
+        or isinstance(candidate_count, bool)
+        or candidate_count != len(registered_candidates)
+        or not registered_candidates
+        or any(name not in registered_candidates for name in code_routes)
+    ):
+        print(
+            f"claude-amortyx: model {model!r} has an inconsistent registered-adapter route contract — refusing to start",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    if candidate_only:
+        candidate_provider = qualification.get("provider")
+        candidate_model = qualification.get("model")
+        configured_provider = os.environ.get("AMORTYX_QUALIFICATION_PROVIDER")
+        configured_model = os.environ.get("AMORTYX_QUALIFICATION_MODEL")
+        if (
+            not isinstance(candidate_provider, str)
+            or not isinstance(candidate_model, str)
+            or candidate_provider != configured_provider
+            or candidate_model != configured_model
+            or model != candidate_model
+            or registered_candidates != [candidate_provider]
+            or qualification.get("promotion") != "manual_only"
+        ):
+            print("claude-amortyx: candidate-only route identity does not match the explicit local qualification config — refusing to start", file=sys.stderr)
+            raise SystemExit(1)
+        code_routes = registered_candidates
+        profile = hit.get("context_profile")
+    else:
+        profile = hit.get("code_change_with_tools_context_profile")
+    if not isinstance(profile, dict):
+        print(
+            f"claude-amortyx: router at {base} does not publish a code-change-with-tools context profile "
+            f"for model {model!r}; deployment is stale or incompatible — refusing to start",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    route_window = profile.get("safe_input_tokens")
+    profile_reserve = profile.get("reserved_output_tokens")
+    if not isinstance(profile_reserve, int) or isinstance(profile_reserve, bool):
+        profile_reserve = 20_000
+    if not isinstance(route_window, int) or isinstance(route_window, bool) or route_window <= 0:
+        limits = profile.get("provider_input_token_limits")
+        if not isinstance(limits, dict):
+            limits = {}
+        known_limits = ", ".join(
+            f"{name}={limit}"
+            for name, limit in sorted(limits.items())
+            if isinstance(name, str)
+            and isinstance(limit, int)
+            and not isinstance(limit, bool)
+        ) or "none"
+        unknown = profile.get("unknown_input_limit_providers")
+        if not isinstance(unknown, list):
+            unknown = []
+        unknown_names = ", ".join(name for name in unknown if isinstance(name, str)) or "none"
+        print(
+            f"claude-amortyx: model {model!r} has no safe compaction window "
+            f"(configured input limits: {known_limits}; unknown limits: {unknown_names}) — refusing to start",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    if route_window < 100_000:
+        limits = profile.get("provider_input_token_limits")
+        if not isinstance(limits, dict):
+            limits = {}
+        known_caps = [
+            limits[name]
+            for name in code_routes
+            if isinstance(limits.get(name), int)
+            and not isinstance(limits.get(name), bool)
+            and limits[name] >= 32_000
+        ]
+        if known_caps and max(known_caps) - profile_reserve >= 100_000:
+            # Claude Code clamps lower settings to 100K. A smaller-capacity
+            # fallback must not veto a different configured provider that can
+            # safely serve the minimum; the router skips providers that cannot
+            # fit an individual request.
+            route_window = 100_000
+        else:
+            print(
+                f"claude-amortyx: model {model!r} route cannot satisfy Claude Code's 100000-token minimum with the configured provider reserve — refusing to start",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
+    model_windows.append(route_window)
+    route_context = profile.get("safe_context_tokens")
+    if not isinstance(route_context, int) or isinstance(route_context, bool) or route_context <= 0:
+        # Backward-compatible for router builds predating the explicit total
+        # context profile. New builds publish an independently capped value.
+        route_context = route_window + profile_reserve
+    model_contexts.append(route_context)
+    if show_routing_diagnostics:
+        route_basis = "candidate-only qualification" if candidate_only else "code-change-with-tools qualification"
+        print(
+            f"amortyx: model {model}; registered adapters: {', '.join(registered_candidates)}; "
+            f"{route_basis}: {', '.join(code_routes) if code_routes else 'none'}; "
+            f"safe input window {route_window}; reserved output {profile_reserve}",
+            file=sys.stderr,
+        )
+effective_window = min([requested_window, *model_windows])
+if effective_window < 100_000:
+    print("claude-amortyx: configured window is below Claude Code's 100000-token minimum — refusing to start", file=sys.stderr)
+    raise SystemExit(1)
+if show_routing_diagnostics:
+    print(
+        f"amortyx: model-aware compaction window {effective_window} tokens "
+        f"(configured ceiling {requested_window})",
+        file=sys.stderr,
+    )
+print(f"__AMORTYX_COMPACT_WINDOW={effective_window}")
+effective_context = min(model_contexts)
+if show_routing_diagnostics:
+    print(f"amortyx: model-aware context limit {effective_context} tokens (route profile)", file=sys.stderr)
+print(f"__AMORTYX_CONTEXT_TOKENS={effective_context}")
+PYROUTE
+); then
+    exit 1
+fi
+
+# Use the router's live model-specific fallback profile instead of assuming
+# every model/provider chain has the same context capacity.
+effective_window=""
+effective_context=""
+while IFS= read -r line; do
+    case "$line" in
+        __AMORTYX_COMPACT_WINDOW=*)
+            effective_window="${line#__AMORTYX_COMPACT_WINDOW=}"
+            ;;
+        __AMORTYX_CONTEXT_TOKENS=*)
+            effective_context="${line#__AMORTYX_CONTEXT_TOKENS=}"
+            ;;
+        *) printf '%s\n' "$line" >&2 ;;
+    esac
+done <<< "$route_report"
+if [[ ! "$effective_window" =~ ^[1-9][0-9]*$ ]]; then
+    echo "claude-amortyx: router did not provide a valid model-aware compaction window — refusing to start" >&2
+    exit 1
+fi
+if [[ ! "$effective_context" =~ ^[1-9][0-9]*$ ]]; then
+    echo "claude-amortyx: router did not provide a valid model-aware context limit — refusing to start" >&2
+    exit 1
+fi
+export CLAUDE_CODE_AUTO_COMPACT_WINDOW="$effective_window"
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS="$effective_context"
+export ANTHROPIC_BASE_URL="$BASE"
+if [ "${AMORTYX_ROUTING_DIAGNOSTICS:-0}" != "1" ]; then
+    echo "amortyx: connected" >&2
+fi
+
+args=()
+if [ "${1:-}" = "--safe" ]; then
+    shift
+elif [ "${CLAUDE_AMORTYX_NO_YOLO:-0}" != "1" ]; then
+    args+=(--dangerously-skip-permissions)
+fi
+
+# Pin the default model unless the caller supplied --model.
+model_given=0
+for a in "$@"; do
+    case "$a" in
+        --model|--model=*) model_given=1; break ;;
+    esac
+done
+if [ "$model_given" != "1" ]; then
+    args+=(--model "$DEFAULT_MODEL")
+fi
+
+# Claude Code accepts an arbitrary gateway model ID, but labels it
+# `unrecognized_model` unless modelOverrides maps it to the compatible Claude
+# model behavior. This is client capability metadata only: the request still
+# carries the Amortyx model ID, and provider selection remains in the router.
+# Merge a caller's one --settings object/file instead of discarding it.
+user_settings=()
+forward_args=()
+while (($#)); do
+    case "$1" in
+        --settings)
+            if (($# < 2)); then
+                echo "claude-amortyx: --settings requires a JSON object or file path." >&2
+                exit 2
+            fi
+            user_settings+=("$2")
+            shift 2
+            ;;
+        --settings=*)
+            user_settings+=("${1#*=}")
+            shift
+            ;;
+        --)
+            forward_args+=("$@")
+            break
+            ;;
+        *)
+            forward_args+=("$1")
+            shift
+            ;;
+    esac
+done
+
+model_settings_file=$(python3 - "$selected_model" "$DEFAULT_FAST_MODEL" "${user_settings[@]}" <<'PYSETTINGS'
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+selected_model, fast_model, *sources = sys.argv[1:]
+settings = {}
+if len(sources) > 1:
+    print("claude-amortyx: pass at most one --settings object or file.", file=sys.stderr)
+    raise SystemExit(2)
+if sources:
+    source = sources[0]
+    try:
+        candidate = Path(source).expanduser()
+        raw = candidate.read_text(encoding="utf-8") if candidate.is_file() else source
+        settings = json.loads(raw)
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"claude-amortyx: cannot read --settings JSON: {error}", file=sys.stderr)
+        raise SystemExit(2)
+    if not isinstance(settings, dict):
+        print("claude-amortyx: --settings must contain a JSON object.", file=sys.stderr)
+        raise SystemExit(2)
+
+overrides = settings.get("modelOverrides", {})
+if not isinstance(overrides, dict):
+    print("claude-amortyx: modelOverrides in --settings must be a JSON object.", file=sys.stderr)
+    raise SystemExit(2)
+
+def add_gateway_override(claude_model, gateway_model):
+    # Claude model IDs are already recognized locally; only custom gateway IDs
+    # need a compatibility entry. `modelOverrides` tells the client how to
+    # shape features, and never changes the model sent to the router.
+    if gateway_model and not gateway_model.startswith("claude-"):
+        overrides[claude_model] = gateway_model
+
+add_gateway_override("claude-sonnet-4-6", selected_model)
+add_gateway_override("claude-haiku-4-5", fast_model)
+settings["modelOverrides"] = overrides
+
+fd, path = tempfile.mkstemp(prefix="claude-amortyx-settings-", suffix=".json")
+try:
+    with os.fdopen(fd, "w", encoding="utf-8") as output:
+        json.dump(settings, output, separators=(",", ":"))
+except Exception:
+    Path(path).unlink(missing_ok=True)
+    raise
+print(path)
+PYSETTINGS
+)
+cleanup_model_settings() {
+    python3 - "$model_settings_file" <<'PYCLEAN'
+from pathlib import Path
+import sys
+Path(sys.argv[1]).unlink(missing_ok=True)
+PYCLEAN
+}
+trap cleanup_model_settings EXIT
+
+# Invoke the profile launcher directly so the Amortyx environment is preserved
+# and the ordinary `claude` wrapper cannot recurse back into this script.
+profile_launcher=${CLAUDE_PROFILE_LAUNCHER:-$HOME/.local/bin/claude-profile}
+set +e
+"$profile_launcher" "${CLAUDE_MCP_PROFILE:-none}" \
+    "${args[@]}" --settings "$model_settings_file" "${forward_args[@]}"
+client_status=$?
+set -e
+exit "$client_status"
