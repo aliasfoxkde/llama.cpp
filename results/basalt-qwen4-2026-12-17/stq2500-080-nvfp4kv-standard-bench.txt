@@ -1,0 +1,15 @@
+time=2026-12-17T12:29:29-06:00
+engine=/home/mkinney/basalt-qwen4-next/releases/0.8.0/basalt-v0.8.0-linux-x64
+v0.8.0
+model=/home/mkinney/basalt-qwen4-next/models/stq-2500/Qwen4-35B-A3B-STQ-2.500bpw-8GB.basalt
+7479a2b8cad09a63312976c144fd13777f98747ab4bb749369c2ee0bf977c5c9  /home/mkinney/basalt-qwen4-next/models/stq-2500/Qwen4-35B-A3B-STQ-2.500bpw-8GB.basalt
+kv=nvfp4 drafter=dflash2 spec=6 max_running=1 max_context=32768 repetitions=3
+NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 615.71.09, 180.00 W
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi        19Gi       4.5Gi       2.5Gi        10Gi        11Gi
+Swap:           54Gi       9.2Gi        45Gi
+basalt-bench: starting /home/mkinney/basalt-qwen4-next/releases/0.8.0/basalt-v0.8.0-linux-x64/bin/basalt (log: /tmp/basalt-bench-1837490/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: engine: dense_i8: no room for 1355 MiB of int8 projections
+basalt-bench: error: the engine exited before READY
+  basalt generate: error: dense_i8: no room for 1355 MiB of int8 projections (engine log: /tmp/basalt-bench-1837490/engine.log)

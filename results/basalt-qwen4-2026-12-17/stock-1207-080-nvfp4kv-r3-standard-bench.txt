@@ -1,0 +1,41 @@
+time=2026-12-17T12:17:48-06:00
+engine=/home/mkinney/basalt-qwen4-next/releases/0.8.0/basalt-v0.8.0-linux-x64
+v0.8.0
+model=/home/mkinney/basalt-qwen4-next/models/stock-1207/Qwen4-35B-A3B-NVFP4.basalt
+09bc931b1a7b8e2544fcc2b9d8c567f72e778fd4b4cbad0d7c21f7a74e3d07c0  /home/mkinney/basalt-qwen4-next/models/stock-1207/Qwen4-35B-A3B-NVFP4.basalt
+kv=nvfp4 drafter=dflash2 spec=6 max_running=1 max_context=131072 repetitions=3
+NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 615.71.09, 180.00 W
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       5.4Gi       4.9Gi        60Mi        21Gi        25Gi
+Swap:           54Gi       9.4Gi        45Gi
+basalt-bench: starting /home/mkinney/basalt-qwen4-next/releases/0.8.0/basalt-v0.8.0-linux-x64/bin/basalt (log: /tmp/basalt-bench-1810181/engine.log)
+basalt-bench: engine: warning: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+basalt-bench: loading 19.6 GiB
+basalt-bench: loading 12.6 / 19.6 GiB (63%)
+basalt-bench: loading 19.0 / 19.6 GiB (96%)
+basalt-bench: loading weights 19.6 / 19.6 GiB done (22 s)
+basalt-bench: engine ready in 33 s
+  run 1 conv    184.0 tok/s, 1098 tokens
+  run 1 struct  436.2 tok/s, 7230 tokens
+  run 1 prose   153.9 tok/s, 1200 tokens
+  run 1 grammar 196.6 tok/s, 911 tokens
+  run 1 pp16384 16676 tokens, 5252 t/s engine, 5130 t/s wall
+  run 2 conv    188.1 tok/s, 920 tokens
+  run 2 struct  446.8 tok/s, 7230 tokens
+  run 2 prose   165.5 tok/s, 1005 tokens
+  run 2 grammar 164.5 tok/s, 444 tokens
+  run 2 pp16384 16676 tokens, 11207 t/s engine, 10743 t/s wall
+  run 3 conv    209.3 tok/s, 1004 tokens
+  run 3 struct  447.1 tok/s, 7230 tokens
+  run 3 prose   157.0 tok/s, 1200 tokens
+  run 3 grammar 193.4 tok/s, 591 tokens
+  run 3 pp16384 16676 tokens, 11199 t/s engine, 10711 t/s wall
+basalt-bench  build bb70ebecd4  power limit 180 W
+
+| test       |         t/s | accept % | draft len |
+| ---------- | ----------: | -------: | --------: |
+| pp16384    | 9220 ± 3436 |        - |         - |
+| tg conv    |    194 ± 14 |     58.9 |      2.81 |
+| tg struct  |     443 ± 6 |     93.6 |      6.91 |
+| tg prose   |     159 ± 6 |     53.1 |      2.03 |
+| tg grammar |    185 ± 18 |     58.4 |      2.83 |
