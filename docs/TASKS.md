@@ -3,6 +3,15 @@
 **Version**: 2.0
 **Last Updated**: 2026-07-21
 
+> [!WARNING]
+> This is a historical Qwen3.6/RTX 5060 Ti task list. Its checkboxes and
+> approximately 15% progress figure have not been reconciled against the
+> benchmark results collected since July 2026, and must not be read as current
+> project status. Use [PLAN.md](PLAN.md) for the active repository audit and
+> [FEDORA-QWEN4-QUALIFICATION-PLAN.md](FEDORA-QWEN4-QUALIFICATION-PLAN.md)
+> for the current Fedora Turbo/Qwen4 experiment matrix. Carry an item forward
+> only after matching it to a dated result or explicitly recording it as open.
+
 ---
 
 ## Task Status Legend

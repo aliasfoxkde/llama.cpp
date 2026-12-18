@@ -62,7 +62,8 @@ check_convert_script() {
 # --- Download a model ---
 download_model() {
     local repo="$1"
-    local local_dir="${DRAFT_DIR}/$(basename "${repo}")"
+    local local_dir
+    local_dir="${DRAFT_DIR}/$(basename "${repo}")"
 
     if [[ -d "${local_dir}" ]] && [[ $(ls -A "${local_dir}" 2>/dev/null) ]]; then
         info "Already downloaded: ${repo} -> ${local_dir}"
@@ -137,7 +138,7 @@ if [[ "${CONVERT_ONLY}" == "false" ]]; then
 
     log "=== Downloading EAGLE-3 Draft Models ==="
     for entry in "${EAGLE3_MODELS[@]}"; do
-        local repo="${entry%%:*}"
+        repo="${entry%%:*}"
         download_model "${repo}"
     done
 fi
@@ -148,10 +149,10 @@ if [[ "${DOWNLOAD_ONLY}" == "false" ]]; then
     log ""
     log "=== Converting EAGLE-3 Draft Models for llama.cpp ==="
     for entry in "${EAGLE3_MODELS[@]}"; do
-        local repo="${entry%%:*}"
-        local name="${entry##*:}"
-        local local_dir="${DRAFT_DIR}/${name}"
-        local output_name="${name}-eagle3"
+        repo="${entry%%:*}"
+        name="${entry##*:}"
+        local_dir="${DRAFT_DIR}/${name}"
+        output_name="${name}-eagle3"
 
         if [[ -d "${local_dir}" ]]; then
             convert_model "${local_dir}" "${TARGET_MODEL_DIR}" "${output_name}"

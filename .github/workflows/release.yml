@@ -287,7 +287,7 @@ jobs:
       - name: Dependencies
         id: depends
         run: |
-          if [[ "${{ matrix.os }}" =~ "ubuntu-22.04" ]]; then
+          if [[ "${{ matrix.os }}" == "ubuntu-22.04" ]]; then
             wget -qO - https://packages.lunarg.com/lunarg-signing-key-pub.asc | sudo apt-key add -
             sudo wget -qO /etc/apt/sources.list.d/lunarg-vulkan-jammy.list https://packages.lunarg.com/vulkan/lunarg-vulkan-jammy.list
             sudo apt-get update -y
@@ -1207,8 +1207,16 @@ jobs:
         run: |
           wget https://repo.amd.com/rocm/tarball/therock-dist-linux-gfx1151-${{ matrix.ROCM_VERSION }}.tar.gz
           mkdir install
-          tar -xf *.tar.gz -C install
-          export ROCM_PATH=$(pwd)/install
+          shopt -s nullglob
+          # shellcheck disable=SC2206
+          archives=( *.tar.gz )
+          if (( ${#archives[@]} != 1 )); then
+            echo "Expected exactly one TheRock archive, found ${#archives[@]}" >&2
+            exit 1
+          fi
+          tar -xf "${archives[0]}" -C install
+          ROCM_PATH="$(pwd)/install"
+          export ROCM_PATH
           echo ROCM_PATH=$ROCM_PATH >> $GITHUB_ENV
           echo PATH=$PATH:$ROCM_PATH/bin >> $GITHUB_ENV
           echo LD_LIBRARY_PATH=$ROCM_PATH/lib:$ROCM_PATH/llvm/lib:$ROCM_PATH/lib/rocprofiler-systems >> $GITHUB_ENV
@@ -1601,7 +1609,10 @@ jobs:
             unzip "$cpu_zip" -d "$temp_dir"
 
             echo "Adding CPU files to $arch zips..."
-            for target_zip in artifact/llama-bin-win-*-${arch}.zip; do
+            shopt -s nullglob
+            # shellcheck disable=SC2206
+            target_zips=( artifact/llama-bin-win-*-${arch}.zip )
+            for target_zip in "${target_zips[@]}"; do
               if [[ "$target_zip" == "$cpu_zip" ]]; then
                 continue
               fi

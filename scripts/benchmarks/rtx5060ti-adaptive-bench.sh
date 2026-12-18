@@ -13,7 +13,7 @@
 # | High concurrency            | 32K         | 0   | Maximize throughput       |
 #
 # Usage:
-#   ./rtx5060ti-adaptive-bench.sh [--quick] [--full]
+#   ./rtx5060ti-adaptive-bench.sh [--quick]
 # =============================================================================
 
 set -euo pipefail
@@ -33,22 +33,17 @@ OUTPUT_DIR="${OUTPUT_DIR:-${REPO_DIR}/results/rtx5060ti}"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 
 MAX_TOKENS=256
-N_RUNS=3
 
 QUICK=false
-FULL=false
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --quick) QUICK=true; shift ;;
-        --full)  FULL=true; shift ;;
         *)       shift ;;
     esac
 done
 
-RED='\033[0;31m'
 GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
@@ -67,8 +62,7 @@ PROMPT_VERYLONG="Write a comprehensive technical guide to building a production-
 
 if [[ "${QUICK}" == "true" ]]; then
     MAX_TOKENS=128
-    N_RUNS=2
-    info "Quick mode: reduced runs and token count"
+    info "Quick mode: reduced token count"
 fi
 
 # --- Server ---
@@ -89,7 +83,11 @@ start_server() {
     )
 
     [[ "${mtp_n}" -gt 0 ]] && args+=(--spec-type draft-mtp --spec-draft-n-max "${mtp_n}")
-    [[ -n "${extra}" ]] && args+=(${extra})
+    if [[ -n "${extra}" ]]; then
+        local extra_args=()
+        read -r -a extra_args <<< "${extra}"
+        args+=("${extra_args[@]}")
+    fi
 
     "${LLAMA_SERVER}" "${args[@]}" > "${OUTPUT_DIR}/adaptive-server-${TIMESTAMP}.log" 2>&1 &
     SERVER_PID=$!

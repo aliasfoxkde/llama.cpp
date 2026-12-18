@@ -93,7 +93,9 @@ start_vllm_server() {
     fi
 
     if [[ -n "${extra_args}" ]]; then
-        server_args+=(${extra_args})
+        local extra_args_array=()
+        read -r -a extra_args_array <<< "${extra_args}"
+        server_args+=("${extra_args_array[@]}")
     fi
 
     log "Starting vLLM server..."

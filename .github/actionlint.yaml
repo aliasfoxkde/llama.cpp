@@ -1,0 +1,23 @@
+self-hosted-runner:
+  labels:
+    - COOPMAT2
+    - CPU
+    - Intel
+    - NVIDIA
+    - OpenVINO
+    - PLAYWRIGHT
+    - ah-ubuntu_22_04-c8g_8x
+    - fast
+    - llama-server
+    - opencode
+    - ubuntu-24.04-ppc64le
+    - ubuntu-24.04-riscv
+    - ubuntu-24.04-s390x
+paths:
+  # actionlint 1.7.12 predates GitHub's 2026 `concurrency.queue` syntax.
+  .github/workflows/build-cuda-windows.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'
+  .github/workflows/release.yml:
+    ignore:
+      - 'unexpected key "queue" for "concurrency" section'

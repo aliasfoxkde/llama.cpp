@@ -34,7 +34,6 @@ REPO_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 OUTPUT_DIR="${OUTPUT_DIR:-${REPO_DIR}/results/rtx5060ti}"
 TIMESTAMP=$(date +%Y%m%d-%H%M%S)
 
-RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
@@ -54,7 +53,6 @@ RUN_PHASE5=false
 RUN_MULTI_GPU=false
 RUN_VLLM=false
 LLAMA_ONLY=false
-QUICK=false
 
 # --- Parse Args ---
 while [[ $# -gt 0 ]]; do
@@ -69,7 +67,6 @@ while [[ $# -gt 0 ]]; do
         --vllm)   RUN_VLLM=true; shift ;;
         --llama-only) LLAMA_ONLY=true; shift ;;
         --quick)
-            QUICK=true
             export MAX_TOKENS="${MAX_TOKENS:-128}"
             export N_RUNS="${N_RUNS:-2}"
             shift ;;
@@ -88,7 +85,12 @@ if [[ "${RUN_PHASE0}" == "false" && "${RUN_PHASE1}" == "false" && "${RUN_PHASE2}
       "${RUN_MULTI_GPU}" == "false" && "${RUN_VLLM}" == "false" ]]; then
     RUN_PHASE0=true; RUN_PHASE1=true; RUN_PHASE2=true
     RUN_PHASE3=true; RUN_PHASE4=true; RUN_PHASE5=true
-    RUN_MULTI_GPU=true; RUN_VLLM=! "${LLAMA_ONLY}"
+    RUN_MULTI_GPU=true
+    if [[ "${LLAMA_ONLY}" == "true" ]]; then
+        RUN_VLLM=false
+    else
+        RUN_VLLM=true
+    fi
 fi
 
 mkdir -p "${OUTPUT_DIR}"
@@ -203,7 +205,7 @@ fi
 log ""
 log "=== Generating Final Report ==="
 
-local report="${OUTPUT_DIR}/RTX5060TI-BENCHMARKS-FINAL-${TIMESTAMP}.md"
+report="${OUTPUT_DIR}/RTX5060TI-BENCHMARKS-FINAL-${TIMESTAMP}.md"
 
 cat > "${report}" << EOF
 # RTX 5060 Ti 16GB — Final Benchmark Report
@@ -326,7 +328,6 @@ insert_csv "VLLM_TABLE"           "${OUTPUT_DIR}/vllm-results-${TIMESTAMP}.csv" 
 
 # Best configs
 if [[ -f "${OUTPUT_DIR}/llama-results-${TIMESTAMP}.csv" ]]; then
-    local best_line
     best_line=$(sort -t',' -k10 -rn "${OUTPUT_DIR}/llama-results-${TIMESTAMP}.csv" 2>/dev/null | head -1)
     sed -i "s/INSERT_BEST_PER_STREAM/${best_line}/" "${report}"
 fi

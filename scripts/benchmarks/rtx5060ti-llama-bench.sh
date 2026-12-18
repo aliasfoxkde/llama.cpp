@@ -93,7 +93,9 @@ start_server() {
     fi
 
     if [[ -n "${extra_args}" ]]; then
-        server_args+=(${extra_args})
+        local extra_args_array=()
+        read -r -a extra_args_array <<< "${extra_args}"
+        server_args+=("${extra_args_array[@]}")
     fi
 
     log "Starting: ${server_args[*]}"
@@ -160,7 +162,6 @@ bench_config() {
     local total_tps=0
     local total_latency=0
     local runs=()
-    local acceptances=()
 
     for ((run=1; run<=N_RUNS; run++)); do
         local start_time end_time

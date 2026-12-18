@@ -32,7 +32,6 @@ BENCHMARK_PROMPT="Write a detailed technical explanation of how transformer atte
 MAX_TOKENS=256
 N_RUNS=5
 
-RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
@@ -69,7 +68,11 @@ start_server() {
         [[ -n "${spec_draft}" ]] && args+=(-md "${spec_draft}")
     fi
 
-    [[ -n "${extra}" ]] && args+=(${extra})
+    if [[ -n "${extra}" ]]; then
+        local extra_args=()
+        read -r -a extra_args <<< "${extra}"
+        args+=("${extra_args[@]}")
+    fi
 
     "${LLAMA_SERVER}" "${args[@]}" > "${OUTPUT_DIR}/server-accept-${TIMESTAMP}.log" 2>&1 &
     SERVER_PID=$!

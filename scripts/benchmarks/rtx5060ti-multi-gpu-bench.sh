@@ -76,7 +76,6 @@ CUDA_DEVICES=()
 GPU_NAMES=()
 GPU_MEMORY=()
 GPU_ARCH=()
-GPU_VRAM=()
 
 detect_gpus() {
     h1 "GPU Detection"
@@ -86,7 +85,6 @@ detect_gpus() {
     GPU_NAMES=()
     GPU_MEMORY=()
     GPU_ARCH=()
-    GPU_VRAM=()
 
     if ! command -v nvidia-smi &> /dev/null; then
         warn "nvidia-smi not found — cannot detect GPUs"
@@ -188,7 +186,11 @@ start_server() {
 
     [[ -n "${devices}" ]] && args+=(--device "${devices}")
     [[ -n "${ngl}" ]]    && args+=(-ngl "${ngl}")
-    [[ -n "${extra}" ]]   && args+=(${extra})
+    if [[ -n "${extra}" ]]; then
+        local extra_args=()
+        read -r -a extra_args <<< "${extra}"
+        args+=("${extra_args[@]}")
+    fi
 
     "${LLAMA_SERVER}" "${args[@]}" > "${OUTPUT_DIR}/server-${port}-${TIMESTAMP}.log" 2>&1 &
     local pid=$!
@@ -347,6 +349,11 @@ phase2_multi_split() {
                 pkill -f "llama-server.*--port ${port}" 2>/dev/null || true
                 sleep 2
 
+                local extra_args=()
+                if [[ -n "${extra}" ]]; then
+                    read -r -a extra_args <<< "${extra}"
+                fi
+
                 "${LLAMA_SERVER}" \
                     -m "${MODEL_PATH}" \
                     --host 127.0.0.1 \
@@ -356,7 +363,7 @@ phase2_multi_split() {
                     --split-mode "${split_mode}" \
                     -ngl 99 \
                     --device "${device_list}" \
-                    ${extra} \
+                    "${extra_args[@]}" \
                     > "${OUTPUT_DIR}/server-${split_mode}-${port}-${TIMESTAMP}.log" 2>&1 &
 
                 local pid=$!
@@ -546,8 +553,8 @@ EOF
 EOF
 
     if [[ -f "${OUTPUT_DIR}/phase3-parallel-${TIMESTAMP}.csv" ]]; then
-        while IFS=',' read -r label gc mode ctx cp tcon tp lt to fa; do
-            [[ "${label" =~ ^label ]] && continue
+        while IFS=',' read -r label gc mode ctx _ tcon tp _ _ _; do
+            [[ "${label}" =~ ^label ]] && continue
             [[ -z "${tp}" ]] && continue
             echo "| ${label} | ${gc} | ${mode} | ${tcon} | ${tp} t/s |" >> "${report}"
         done < "${OUTPUT_DIR}/phase3-parallel-${TIMESTAMP}.csv"
