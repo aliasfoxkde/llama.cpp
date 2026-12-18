@@ -1,7 +1,7 @@
 # Repository Quality Audit and Improvement Plan
 
 **Status:** Active audit; baseline validation is incomplete.
-**Last reviewed:** 2026-12-17
+**Last reviewed:** 2026-12-18
 **Scope:** This checkout of llama.cpp and its project CI. Private host infrastructure is included only where it blocks validation.
 
 ## Purpose and limits
@@ -10,16 +10,47 @@ This plan turns the requested repository-wide audit into evidence-backed work wi
 
 The checkout currently has extensive pre-existing local changes, including model fixture deletions, private benchmark/results material, scripts, service configurations, and `.claude` state. These are not presumed to be part of this audit and must be classified before any commit. No upstream PR, release, or deployment is in scope for a documentation-only audit. A release becomes applicable only after an intentional release artifact and its project release gates are established.
 
+## Ranked gap assessment and execution queue
+
+Ranking combines impact, dependency order, and whether work can be automated safely. P0 items protect evidence and unblock all later claims. A high-risk finding is not automatically a confirmed bug; verify intent and behavior before changing it.
+
+| ID / priority | Gap and evidence | Next actionable task | Completion evidence / dependency |
+|---|---|---|---|
+| Q0 / P0 | 158 worktree entries are present: this scoped plan edit plus 157 pre-existing paths whose provenance is not established. Some include deleted vocab/model fixtures and local experiment artifacts. | Generate a path-only status inventory with file type, tracked/untracked state, and diff summary; classify every pre-existing path as prior user work, generated result, private local state, or unresolved. Never inspect secrets into logs or stage unclassified files. | Reviewed inventory; unresolved paths remain untouched. Required before any broad commit or cleanup. |
+| Q1 / P0 | Existing `build/` CTest metadata names a callback executable absent from the source and binary paths. | Through admitted host capacity, configure a new isolated CPU build directory; inspect generated CTest registration; build the target set; run `ctest --test-dir <new-build> -N`, then relevant tests. | Configure/build/test logs identify stale old metadata vs a reproducible CMake registration defect. Required before interpreting current test inventory. |
+| Q2 / P0 | GitForge chose a Cargo profile and Aegis lacks a llama.cpp admission profile; both requested local validation paths are currently unusable. | Ask the harness owner to provision a CMake/C++ GitForge profile and repository-scoped Aegis profile with bounded resources, explicit repo root, artifact receipt, and clean cancellation. Do not alter the Cargo profile or bypass the queue. | Each tool runs against this repo and yields a scoped receipt; failures remain blockers otherwise. Enables Q1 and CI follow-up. |
+| Q3 / P1 | `actionlint` reports 146 findings over 37 workflows; default runner-label validation does not know this repository’s custom runner labels. Some findings are shellcheck warnings; some are syntax diagnostics. | Capture diagnostics by workflow and category; compare runner labels with actual repository runner configuration; fix confirmed syntax/security defects first, then shell quoting where semantics are preserved; configure known custom labels for lint. | Zero unexplained errors; accepted exceptions are narrow and documented; actionlint passes at pinned/reproducible version. Do not blanket-suppress findings. |
+| Q4 / P1 | UI `Checks` jobs in hosted and self-hosted workflows have `continue-on-error: true`; therefore check-job failures may not fail overall workflow status. | Determine whether this is an intentional advisory job. If checks should gate merges, remove the job-level setting in both workflows and inspect repository required-check configuration; retain non-blocking behavior only with explicit rationale. | Demonstrated workflow conclusion and confirmed required-check policy. Avoid making check names or required-status behavior worse. |
+| Q5 / P1 | No general C/C++ source coverage upload/instrumentation was found in workflow/CI search. Existing backend operation coverage is not source coverage; UI has a coverage dependency but no package script invoking it. | Complete config-wide coverage search; add isolated native coverage build/report and UI coverage command only where supported; establish baseline by component before a threshold. | Reports tied to exact revision, missing reports fail visibly, exclusions are reviewed, thresholds are measured and justified. Depends on Q1. |
+| Q6 / P1 | UI E2E workflow exists, but this audit has no target-revision pass record. | Run typecheck, lint, unit/client/UI/E2E against the same revision via CI or an equivalent admitted runner; inspect why the checks job is non-blocking before treating green workflow as proof. | Captured run URL/receipt, revision, suite counts, retries, and failures; requires Q4 disposition. |
+| Q7 / P2 | The 99% goal is undefined across C++, Python, UI, docs, and hardware backends; a single percentage would conceal untested targets and low-value lines. | Define separate quality indicators: source line/branch/function coverage where meaningful; backend matrix coverage; mutation/fault detection sample; API contract and E2E pass rate; documentation link/build health; accessibility flow coverage. | Baselines and exclusions are published; target values are set per component after measurement. Depends on Q5/Q6. |
+| Q8 / P2 | Workflow security, permissions, action pinning, artifacts, concurrency, release gating, and `pull_request_target` have not been reviewed systematically. | Build a read-only workflow inventory; review trigger/permission and secret boundaries first, then pin/update strategy, cache/artifact provenance, and release/deploy conditions. | Findings mapped to concrete workflows and risk; changes pass workflow lint and security review. |
+| Q9 / P2 | UI accessibility has not been measured. Automated tools alone cannot establish WCAG conformance. | Inventory key user flows; run axe-based scans and keyboard checks on those flows; manually inspect focus, names, contrast, zoom/reflow, error announcements, and at least one screen-reader path. | Report tested route/component/viewport/browser combinations, findings, fixes, and untested areas; no conformance claim beyond evidence. |
+| Q10 / P2 | Architecture, API/ABI, backend lifecycle, error recovery, and resource-boundary review has not been completed. | Map source ownership and critical paths, then inspect only high-risk boundaries with tests and documented failure semantics. | Each finding identifies impact, owning component, regression test, and either fix or named external blocker. |
+
+### Execution order
+
+1. **Q0** first: protect existing user work and keep an auditable scope.
+2. **Q2** unblock managed validation, while inventorying workflow evidence without running heavy jobs.
+3. **Q1** produce a clean native build/test baseline; record specific failure ownership.
+4. **Q3-Q4** repair workflow lint and resolve whether UI checks are allowed to be advisory.
+5. **Q5-Q7** establish meaningful coverage and E2E baselines before setting targets.
+6. **Q8-Q10** complete security, accessibility, and architecture reviews; fix verified issues in small batches.
+7. **Final gate:** rerun affected checks and required CI on the final revision; classify every finding and keep the goal open while blockers remain.
+
 ## Initial evidence and open blockers
 
 | Area | Observed evidence | Status / next proof |
 |---|---|---|
-| Git state | Branch `feature/apu-benchmarks-2026` tracks `origin/feature/apu-benchmarks-2026`; HEAD `8a11684c0`. Numerous pre-existing modifications, deletions, and untracked files are present. | Open: classify every path against this task before staging. Preserve unknown user work. |
+| Git state | Branch `feature/apu-benchmarks-2026` tracks `origin/feature/apu-benchmarks-2026`; current HEAD `771882338` records Basalt 0.8.0 experiment results. `git status --porcelain` reports 158 entries: this scoped plan edit plus 157 pre-existing modifications, deletions, and untracked files. | Open: classify every pre-existing path before staging. Preserve unknown user work. |
 | GitForge | `gitforge check --changed` attempted a Rust quality gate, could not find `Cargo.toml`, fell back to the full workspace, then Cargo format failed and host admission denied full clippy/tests (exit 75). | Blocked / not a valid llama.cpp result. Configure or select a project-aware GitForge profile before retrying. |
 | GitHub Actions lint | `actionlint -oneline .github/workflows/*.yml` returned 146 findings across 37 workflow files. Categories include runner labels not declared to actionlint, embedded shellcheck warnings, and syntax diagnostics. | Open: baseline contains existing findings; triage by workflow and validate custom runner labels with repository configuration before changes. |
 | Aegis | Local CLI requires managed admission. No llama.cpp-compatible fixed workspace scan profile was found in the available queue profiles. A profile-based MCP scan attempt did not produce a scan receipt. | Blocked: obtain a supported admitted profile or add one through the harness owner; do not bypass admission. |
 | CTest build tree | `ctest --test-dir build -N` references `build/bin/llama-eval-callback`, which is absent; no matching source target/file was found. | Open: use a clean, admitted configure/build to determine whether this is stale build metadata or a real CMake test-registration defect. |
 | Coverage | Repository workflows and CMake test inventory have not yet been fully mapped to a language/component coverage report. | Open: identify current coverage jobs and establish a reproducible baseline before setting enforcement thresholds. |
+| Coverage instrumentation search | Search of `.github/workflows`, `ci`, top-level CMake, tests, and server tests found no general C/C++ coverage instrumentation or upload. `test-backend-ops --show-coverage` reports operation-test mappings; UI dependencies include `@vitest/coverage-v8`, but `tools/ui/package.json` exposes no coverage script. | High-priority gap: confirm with full config inventory, including Vitest configuration, then define component reports and CI uploads. Do not treat backend-op mapping coverage as source coverage. |
+| UI CI failure policy | `.github/workflows/ui.yml` and `ui-self-hosted.yml` set the `Checks` job to `continue-on-error: true`; this permits typecheck/lint/client/unit failures without failing that job. | Needs intent check: determine whether non-blocking status is deliberate. If not, remove the job-level escape hatch and verify branch-protection/check-name impact. |
+| Workflow inventory | There are 48 active `.yml` workflows. UI CI defines typecheck, lint, client/unit tests, UI tests, and E2E, but no local run has been recorded in this audit. | Open: define required vs optional jobs and validate results for the target revision. |
 | Accessibility | No application-specific WCAG audit has been completed. | Open only for browser-facing UI: inventory user flows, run automated checks, then manual keyboard/screen-reader review. |
 | Release/deployment | No release-ready change or release qualification is part of this audit yet. | Not applicable now. Do not create a tag/release or deploy merely to satisfy a checklist. |
 
@@ -148,3 +179,4 @@ Automation candidates: a read-only workflow inventory/report; `actionlint` on wo
 | 2026-12-17 | Listed CTest inventory in existing `build/`. | Found a registered executable path absent from the build and source tree; cause awaits clean admitted configure/build. |
 | 2026-12-17 | Ran `actionlint -oneline .github/workflows/*.yml`. | Exit 1; 146 findings across 37 workflow files. Includes custom runner labels, embedded shellcheck warnings, and syntax diagnostics. Full output is retained outside the repository at `/tmp/llama-actionlint-report.txt`; triage remains open. |
 | 2026-12-17 | Attempted Aegis through available profile route. | No completed scan or receipt; profile/model capability unavailable. No clean-scan claim. |
+| 2026-12-18 | Rechecked current checkout and coverage/test workflow configuration. | HEAD advanced to `771882338`; there are 157 pre-existing unclassified worktree entries plus this plan edit. Found no general native source-coverage instrumentation/upload in searched CI paths; UI CI jobs are explicitly non-blocking. Ranked next actions are above. |
