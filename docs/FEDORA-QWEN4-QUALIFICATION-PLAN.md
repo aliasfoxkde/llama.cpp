@@ -47,10 +47,11 @@ start a benchmark from the values above without a fresh, read-only preflight.
 The Basalt 0.7.3 values below describe the recorded baseline, not a claim about
 what is running now.
 
-The historical [Basalt audit](basalt-qwen4-update-2026-12-10/AUDIT.md) and
-[benchmark notes](basalt-qwen4-update-2026-12-10/BENCH.md) are useful context,
-but they describe Basalt 0.7.1/0.7.2 and earlier concurrency settings. Do not
-use their measurements as the 0.7.3 baseline.
+The historical local notes `docs/basalt-qwen4-update-2026-12-10/AUDIT.md` and
+`docs/basalt-qwen4-update-2026-12-10/BENCH.md` describe Basalt 0.7.1/0.7.2 and
+earlier concurrency settings. They remain local-only evidence and are not
+included with this public plan. Do not use their measurements as a 0.7.3
+baseline.
 
 ## Review findings and work queue
 
@@ -299,7 +300,7 @@ tool access, and orchestration.
 
 The Basalt NVFP4 pack contains its own PLE/ngram table and does not expose the
 local GGUF engram tensor as a BF16/Q8_0 switch. Use the separate llama.cpp
-Qwen4 GGUF setup documented in the [December audit](basalt-qwen4-update-2026-12-10/AUDIT.md).
+Qwen4 GGUF setup documented in the local-only December audit notes.
 Pin the same target weights, tokenizer, template, runtime build, context,
 offload, sampling, and draft configuration; vary only the table representation
 between Q8_0 and BF16. Confirm the effective tensor type from startup logs or
@@ -404,6 +405,8 @@ if results are inconclusive.
 - [Terminal-Bench repository](https://github.com/harbor-framework/terminal-bench)
 - [SWE-bench Verified](https://www.swebench.com/verified)
 - [OpenAI: why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
-- Local evidence: [Basalt audit](basalt-qwen4-update-2026-12-10/AUDIT.md),
-  [Basalt benchmark notes](basalt-qwen4-update-2026-12-10/BENCH.md),
-  and [model qualification plan](LOCAL-MODEL-QUALIFICATION-PLAN.md).
+- Local-only evidence: `docs/basalt-qwen4-update-2026-12-10/AUDIT.md` and
+  `docs/basalt-qwen4-update-2026-12-10/BENCH.md`. These files are not part of
+  this public plan commit. See the tracked
+  [model qualification plan](LOCAL-MODEL-QUALIFICATION-PLAN.md) for broader
+  multi-profile planning.
