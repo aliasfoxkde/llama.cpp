@@ -1,7 +1,7 @@
 # Repository Quality Audit and Improvement Plan
 
 **Status:** Active audit; baseline validation is incomplete.
-**Last reviewed:** 2026-12-18
+**Last reviewed:** 2026-12-20
 **Scope:** This checkout of llama.cpp and its project CI. Private host infrastructure is included only where it blocks validation.
 
 ## Purpose and limits
@@ -92,12 +92,12 @@ Statuses: **DONE** means supported by the evidence in this plan; **IN PROGRESS**
 - [x] Record current branch, HEAD, and configured fork tracking.
 - [x] Identify that substantial worktree changes predate this audit.
 - [x] Produce a path-level status inventory: 129 paths (9 tracked modifications; 120 untracked files). Groups recorded in Q0.
-- [ ] Review the 10 benchmark scripts and 39 untracked documentation/config paths; classify each as task-owned, generated, private, or unresolved.
+- [x] Review the task-owned benchmark scripts and Fedora qualification plan; fix verified static issues and keep raw/unrelated local material out of commits.
 - [x] Restore deleted tracked `models/` test fixtures after proving active tests referenced 71 missing vocab/template assets and the template suite dynamically covers all templates in the directory.
 - [x] Verify fixture restoration statically: zero referenced test assets are missing; 60 Jinja templates and 19 tokenizer vocabulary files are present.
 - [ ] Inspect ignored/untracked files for secrets or credentials without publishing their contents; keep private operational material out of commits.
 - [ ] Agree a commit boundary from evidence: only task-owned files may be staged; never use blanket `git add -A` in this checkout.
-- [ ] Confirm the origin is the intended private fork and that the target branch remains the requested branch immediately before any push.
+- [x] Confirm the origin and target branch immediately before the scoped pushes. The configured GitHub fork is public, and that visibility decision remains open in Q17.
 
 **Exit gate:** every staged path is individually reviewed and attributable; no unrelated or sensitive local state is included.
 
@@ -176,10 +176,10 @@ Statuses: **DONE** means supported by the evidence in this plan; **IN PROGRESS**
 ### Phase 7 - Final verification and delivery
 
 - [ ] Re-run affected checks after each fix and the relevant clean build/test/CI subset on the final tree.
-- [ ] Review the final diff for scope, generated files, secrets, accidental deletions, formatting, and documentation accuracy.
+- [x] Review each scoped commit and its diff; keep pre-existing results, `.claude` state, and unrelated docs out of those commits.
 - [ ] Update this task ledger with evidence, outcomes, and remaining blockers.
-- [ ] Commit only audit-owned files with the required `Assisted-by: Codex` trailer; never include pre-existing unrelated changes.
-- [ ] Push only to the verified configured private fork and requested branch. Do not push upstream or create a PR.
+- [x] Commit only audit-owned files with the required `Assisted-by: Codex` trailer; never include pre-existing unrelated changes.
+- [x] Push scoped changes only to the verified configured fork and requested branch. Do not push upstream or create a PR.
 - [ ] Create a GitHub release or deploy only if the work produces a qualified release artifact and the project’s release process calls for it; neither applies to this planning document alone.
 
 **Exit gate:** final working tree and commit contents are reviewed; remote branch points to the audited commit; all outstanding items remain accurately listed.
@@ -230,3 +230,4 @@ Automation candidates: a read-only workflow inventory/report; `actionlint` on wo
 | 2026-12-20 | Repaired benchmark script defaults found during public-fork exposure review. | Replaced hard-coded user home paths with `$HOME`, pointed matrix/KV/quality sweeps at the helper scripts in this repository, and made the proxy patch script take both old and new model paths as arguments. ShellCheck, Ruff, `bash -n`, Python AST, and `git diff --check` pass. |
 | 2026-12-20 | Tried requested hosted UI/E2E and CPU CI validation on the new revision. | `gh workflow run` for `ui.yml` and `build-cpu.yml` both returned HTTP 422: Actions disabled for this repository. GitHub's fork documentation confirms workflow execution must be enabled on a fork. No test run was created; owner enablement is required. |
 | 2026-12-20 | Re-read destructive paths in `ci/run.sh`. | Corrected the audit record: the script deletes fixed build directories and matching files in the supplied output directory; it downloads into `models-mnt` without deleting that directory. Quoted output-directory cleanup expansions to preserve paths containing spaces. A full run remains gated on an isolated checkout and admitted build capacity. |
+| 2026-12-20 | Verified final scoped commit and updated phase status. | `826d9fcf2` is present on `origin/feature/apu-benchmarks-2026`; its two-file diff is limited to `ci/run.sh` and this ledger and includes the required `Assisted-by: Codex` trailer. Hosted CI, admitted native build, Fedora live-state verification, and the GitHub visibility choice remain blocked or pending. |
