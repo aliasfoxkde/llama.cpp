@@ -11,12 +11,14 @@
 
 set -u
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 MODEL="${1:?model path required}"
 BASE_PORT="${2:?base port required}"
 
-BIN="${LLAMA_SERVER_BIN:-/home/mkinney/Repos/llama-mst/build/bin/llama-server}"
-CONC="${CONC_BENCH:-/home/mkinney/bench/run_conc.sh}"
-LOG_DIR="${BENCH_LOG_DIR:-/home/mkinney/bench/logs}"
+BIN="${LLAMA_SERVER_BIN:-$HOME/Repos/llama-mst/build/bin/llama-server}"
+CONC="${CONC_BENCH:-$SCRIPT_DIR/rtx5060ti-concurrency-bench.sh}"
+LOG_DIR="${BENCH_LOG_DIR:-$HOME/bench/logs}"
 CLIENTS="${BENCH_CLIENTS:-8}"
 BENCH_NPRED="${BENCH_NPRED:-512}"
 

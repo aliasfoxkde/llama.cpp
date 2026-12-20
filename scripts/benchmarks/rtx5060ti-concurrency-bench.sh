@@ -15,8 +15,8 @@ PORT="${3:?port required}"
 CLIENTS="${4:?n_clients required}"
 shift 4
 
-BIN="${LLAMA_SERVER_BIN:-/home/mkinney/Repos/llama.cpp/build-cuda-new/bin/llama-server}"
-LOG_DIR="${BENCH_LOG_DIR:-/home/mkinney/bench/logs}"
+BIN="${LLAMA_SERVER_BIN:-$HOME/Repos/llama.cpp/build-cuda-new/bin/llama-server}"
+LOG_DIR="${BENCH_LOG_DIR:-$HOME/bench/logs}"
 CTX_PER_SLOT="${BENCH_CTX_PER_SLOT:-8192}"
 NPRED="${BENCH_NPRED:-512}"
 THREADS="${BENCH_THREADS:-16}"

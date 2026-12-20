@@ -6,14 +6,20 @@ llama-server reports, so when the served file changes the alias table has to
 follow it, otherwise every request that names the alias is rejected with 409
 model_mismatch.
 
-usage: patch-proxy-turbo-requant.py <proxy-path> <new-model-path>
+usage: patch-proxy-turbo-requant.py <proxy-path> <old-model-path> <new-model-path>
 """
+import json
 import sys
 
-NEW_MODEL = sys.argv[2]
+if len(sys.argv) != 4:
+    raise SystemExit(
+        "usage: patch-proxy-turbo-requant.py <proxy-path> <old-model-path> <new-model-path>"
+    )
 
-OLD_ALIAS = '"Turbo": "/home/mkinney/Models/local/q3kxl/Qwen3.6-35B-A3B-UD-Q3_K_XL-REAP.gguf"'
-NEW_ALIAS = f'"Turbo": "{NEW_MODEL}"'
+path, old_model, new_model = sys.argv[1:]
+
+OLD_ALIAS = f'"Turbo": {json.dumps(old_model)}'
+NEW_ALIAS = f'"Turbo": {json.dumps(new_model)}'
 
 # MODEL_BACKEND["Turbo"]: the context and draft budget the drop-in uses.
 OLD_BACKEND = '''    "Turbo": {
@@ -52,7 +58,6 @@ REPLACEMENTS = [
     (OLD_VRAM, NEW_VRAM),
 ]
 
-path = sys.argv[1]
 with open(path) as handle:
     text = handle.read()
 

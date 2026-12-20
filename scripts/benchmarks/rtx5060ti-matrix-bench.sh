@@ -19,6 +19,8 @@
 
 set -u
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 CONFIG_FILE="${1:?config file required}"
 RESULTS="${2:?results file required}"
 PORT="${3:-8090}"
@@ -31,9 +33,9 @@ if [ "$CONFIG_FILE" = "-" ]; then
     cat > "$CONFIG_FILE"
 fi
 
-BIN="${LLAMA_SERVER_BIN:-/home/mkinney/Repos/llama-mst/build/bin/llama-server}"
-LOG_DIR="${BENCH_LOG_DIR:-/home/mkinney/bench/logs}"
-CHECK="${LIVE_CHECK:-/home/mkinney/bench/live-check.py}"
+BIN="${LLAMA_SERVER_BIN:-$HOME/Repos/llama-mst/build/bin/llama-server}"
+LOG_DIR="${BENCH_LOG_DIR:-$HOME/bench/logs}"
+CHECK="${LIVE_CHECK:-$SCRIPT_DIR/rtx5060ti-live-check.py}"
 NPREDICT="${BENCH_NPREDICT:-1024}"
 VISION="${BENCH_VISION:-0}"
 REPS="${BENCH_REPS:-1}"

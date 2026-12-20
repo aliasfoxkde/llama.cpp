@@ -21,8 +21,8 @@ MODEL="${2:?model path required}"
 PORT="${3:?port required}"
 shift 3
 
-BIN="${LLAMA_SERVER_BIN:-/home/mkinney/Repos/llama.cpp/build/bin/llama-server}"
-LOG_DIR="${BENCH_LOG_DIR:-/home/mkinney/bench/logs}"
+BIN="${LLAMA_SERVER_BIN:-$HOME/Repos/llama.cpp/build/bin/llama-server}"
+LOG_DIR="${BENCH_LOG_DIR:-$HOME/bench/logs}"
 CTX="${BENCH_CTX:-8192}"
 NGL="${BENCH_NGL:-99}"
 # An already-running endpoint can be probed instead of starting a server.

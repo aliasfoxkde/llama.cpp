@@ -15,8 +15,8 @@ MODEL="${2:?model path required}"
 PORT="${3:?port required}"
 shift 3
 
-BIN="${LLAMA_SERVER_BIN:-/home/mkinney/Repos/llama.cpp/build-cuda-new/bin/llama-server}"
-LOG_DIR="${BENCH_LOG_DIR:-/home/mkinney/bench/logs}"
+BIN="${LLAMA_SERVER_BIN:-$HOME/Repos/llama.cpp/build-cuda-new/bin/llama-server}"
+LOG_DIR="${BENCH_LOG_DIR:-$HOME/bench/logs}"
 CTX="${BENCH_CTX:-4096}"
 THREADS="${BENCH_THREADS:-16}"
 NPRED="${BENCH_NPRED:-128}"

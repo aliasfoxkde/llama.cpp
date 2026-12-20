@@ -8,10 +8,12 @@
 
 set -u
 
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 OUT="${1:?output path required}"
 shift
 
-QUALITY="${QUALITY_BENCH:-/home/mkinney/bench/run_quality.sh}"
+QUALITY="${QUALITY_BENCH:-$SCRIPT_DIR/rtx5060ti-quality-bench.sh}"
 
 for model in "$@"; do
     label=$(basename "$model" .gguf)
