@@ -46,9 +46,7 @@ mkdir -p "$2"
 OUT=$(realpath "$1")
 MNT=$(realpath "$2")
 
-rm -f $OUT/*.log
-rm -f $OUT/*.exit
-rm -f $OUT/*.md
+rm -f -- "$OUT"/*.log "$OUT"/*.exit "$OUT"/*.md
 
 sd=`dirname $0`
 cd $sd/../
